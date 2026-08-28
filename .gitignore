@@ -1,0 +1,22 @@
+# Firebase
+*.json
+*.key
+*.pem
+
+# Environment variables
+.env
+.env.local
+
+# Node modules
+node_modules/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log

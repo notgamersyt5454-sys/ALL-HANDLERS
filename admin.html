@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ALL HANDLERS</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            color: #1a1a2e;
+        }
+        
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a1929, #0d1f3c);
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 48px 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .login-box .brand-icon {
+            text-align: center;
+            font-size: 3rem;
+            color: #2196f3;
+            display: block;
+            margin-bottom: 16px;
+        }
+        
+        .login-box h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #0a1929;
+        }
+        
+        .login-box .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2196f3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .btn-login:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.3);
+        }
+        
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .error-message {
+            background: #fee;
+            color: #d32f2f;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .back-link:hover {
+            color: #2196f3;
+        }
+        
+        .dashboard-container {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .admin-header {
+            background: #0a1929;
+            color: white;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .admin-header h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .admin-header h1 i {
+            color: #2196f3;
+            margin-right: 10px;
+        }
+        
+        .admin-header .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-header .admin-email {
+            color: #b0bec5;
+            font-size: 0.9rem;
+        }
+        
+        .btn-logout {
+            padding: 8px 20px;
+            background: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        .btn-logout:hover {
+            background: #b71c1c;
+        }
+        
+        .btn-back-site {
+            padding: 8px 20px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-back-site:hover {
+            background: #1976d2;
+        }
+        
+        .admin-body {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .admin-sidebar {
+            width: 250px;
+            background: #0d1f3c;
+            min-height: calc(100vh - 72px);
+            padding: 20px 0;
+            flex-shrink: 0;
+        }
+        
+        .admin-sidebar .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 24px;
+            color: #b0bec5;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        
+        .admin-sidebar .nav-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: white;
+        }
+        
+        .admin-sidebar .nav-item.active {
+            background: rgba(33, 150, 243, 0.15);
+            color: #2196f3;
+            border-right: 3px solid #2196f3;
+        }
+        
+        .admin-sidebar .nav-item i {
+            width: 20px;
+        }
+        
+        .admin-content {
+            flex: 1;
+            padding: 32px;
+            min-width: 300px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .stat-card .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0a1929;
+        }
+        
+        .stat-card .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        
+        .stat-card .stat-icon {
+            font-size: 1.8rem;
+            float: right;
+            opacity: 0.2;
+        }
+        
+        .stat-card.blue .stat-number { color: #2196f3; }
+        .stat-card.orange .stat-number { color: #ff6b35; }
+        .stat-card.green .stat-number { color: #4caf50; }
+        .stat-card.purple .stat-number { color: #9c27b0; }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .section-header h2 {
+            font-size: 1.8rem;
+        }
+        
+        .btn-primary {
+            padding: 10px 24px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th {
+            background: #f5f7fa;
+            padding: 14px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        table td {
+            padding: 14px 20px;
+            border-top: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+        
+        .laptop-thumb {
+            width: 60px;
+            height: 60px;
+            background: #f5f7fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #ccc;
+            overflow: hidden;
+        }
+        
+        .laptop-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-success { background: #e8f5e9; color: #2e7d32; }
+        .badge-danger { background: #fbe9e7; color: #c62828; }
+        .badge-warning { background: #fff3e0; color: #e65100; }
+        .badge-info { background: #e3f2fd; color: #0d47a1; }
+        
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .actions button {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .actions .edit-btn {
+            background: #e3f2fd;
+            color: #0d47a1;
+        }
+        
+        .actions .edit-btn:hover {
+            background: #bbdefb;
+        }
+        
+        .actions .delete-btn {
+            background: #fbe9e7;
+            color: #c62828;
+        }
+        
+        .actions .delete-btn:hover {
+            background: #ffcdd2;
+        }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal h2 {
+            margin-bottom: 8px;
+        }
+        
+        .modal .subtitle {
+            color: #666;
+            margin-bottom: 24px;
+        }
+        
+        .modal .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .modal .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .modal .btn-cancel {
+            padding: 10px 24px;
+            background: #e0e0e0;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+        }
+        
+        .modal .btn-cancel:hover {
+            background: #ccc;
+        }
+        
+        .modal .btn-save {
+            padding: 10px 24px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+        }
+        
+        .modal .btn-save:hover {
+            background: #1976d2;
+        }
+        
+        .modal .btn-success {
+            padding: 10px 24px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+        }
+        
+        .modal .btn-success:hover {
+            background: #388e3c;
+        }
+        
+        .add-laptop-form {
+            background: white;
+            padding: 32px;
+            border-radius: 14px;
+            max-width: 700px;
+        }
+        
+        .add-laptop-form .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .add-laptop-form .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .add-laptop-form .form-group input,
+        .add-laptop-form .form-group select,
+        .add-laptop-form .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .add-laptop-form .form-group input:focus,
+        .add-laptop-form .form-group select:focus,
+        .add-laptop-form .form-group textarea:focus {
+            outline: none;
+            border-color: #2196f3;
+        }
+        
+        .add-laptop-form .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .add-laptop-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .image-url-hint {
+            background: #e3f2fd;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #0d47a1;
+        }
+        
+        .image-url-hint i {
+            margin-right: 8px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .loading i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 12px;
+            color: #2196f3;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: #ccc;
+            display: block;
+            margin-bottom: 16px;
+        }
+        
+        .query-detail-box {
+            background: #f5f7fa;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .query-detail-box .label {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .query-detail-box .value {
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        
+        .query-message-box {
+            background: #f5f7fa;
+            padding: 12px 16px;
+            border-radius: 8px;
+        }
+        
+        .query-message-box .message-content {
+            margin-top: 8px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 200px;
+            overflow-y: auto;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 100%;
+                min-height: auto;
+                display: flex;
+                flex-wrap: wrap;
+                padding: 8px 0;
+            }
+            
+            .admin-sidebar .nav-item {
+                padding: 10px 16px;
+                flex: 1;
+                min-width: 100px;
+                justify-content: center;
+                border-right: none;
+            }
+            
+            .admin-sidebar .nav-item.active {
+                border-right: none;
+                border-bottom: 3px solid #2196f3;
+            }
+            
+            .admin-content {
+                padding: 16px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .modal {
+                padding: 24px;
+            }
+            
+            .modal .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .add-laptop-form .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-header {
+                padding: 12px 16px;
+            }
+            
+            .admin-header .admin-email {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-box {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- LOGIN SCREEN -->
+<!-- ============================================ -->
+<div class="login-container" id="loginContainer">
+    <div class="login-box">
+        <span class="brand-icon"><i class="fas fa-laptop"></i></span>
+        <h2>Admin Login</h2>
+        <p class="subtitle">ALL HANDLERS Dashboard</p>
+        
+        <div class="error-message" id="loginError"></div>
+        <div class="success-message" id="loginSuccess"></div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" placeholder="admin@allhandlers.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn-login" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </form>
+        
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Website
+        </a>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- DASHBOARD -->
+<!-- ============================================ -->
+<div class="dashboard-container" id="dashboardContainer">
+
+    <div class="admin-header">
+        <h1><i class="fas fa-laptop"></i> ALL HANDLERS Admin</h1>
+        <div class="header-actions">
+            <span class="admin-email" id="adminEmail">admin@allhandlers.com</span>
+            <a href="index.html" class="btn-back-site">
+                <i class="fas fa-globe"></i> View Site
+            </a>
+            <button class="btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <div class="admin-body">
+        
+        <div class="admin-sidebar">
+            <button class="nav-item active" data-section="dashboard">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </button>
+            <button class="nav-item" data-section="laptops">
+                <i class="fas fa-laptop"></i> Manage Laptops
+            </button>
+            <button class="nav-item" data-section="add">
+                <i class="fas fa-plus-circle"></i> Add Laptop
+            </button>
+            <button class="nav-item" data-section="queries">
+                <i class="fas fa-envelope"></i> Customer Queries
+            </button>
+        </div>
+
+        <div class="admin-content">
+
+            <!-- ==================== DASHBOARD ==================== -->
+            <div class="section active" id="section-dashboard">
+                <h2 style="margin-bottom: 24px;">Dashboard Overview</h2>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card blue">
+                        <span class="stat-icon"><i class="fas fa-laptop"></i></span>
+                        <div class="stat-number" id="totalLaptops">0</div>
+                        <div class="stat-label">Total Laptops</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <span class="stat-icon"><i class="fas fa-star"></i></span>
+                        <div class="stat-number" id="featuredLaptops">0</div>
+                        <div class="stat-label">Featured Laptops</div>
+                    </div>
+                    <div class="stat-card green">
+                        <span class="stat-icon"><i class="fas fa-check-circle"></i></span>
+                        <div class="stat-number" id="availableLaptops">0</div>
+                        <div class="stat-label">Available Laptops</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <span class="stat-icon"><i class="fas fa-envelope"></i></span>
+                        <div class="stat-number" id="totalQueries">0</div>
+                        <div class="stat-label">Customer Queries</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== MANAGE LAPTOPS ==================== -->
+            <div class="section" id="section-laptops">
+                <div class="section-header">
+                    <h2>Manage Laptops</h2>
+                    <button class="btn-primary" onclick="showAddSection()">
+                        <i class="fas fa-plus"></i> Add Laptop
+                    </button>
+                </div>
+                <div class="table-container" id="laptopsTableContainer">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading laptops...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ADD LAPTOP ==================== -->
+            <div class="section" id="section-add">
+                <div class="section-header">
+                    <h2>Add New Laptop</h2>
+                </div>
+                <div class="add-laptop-form">
+                    <form id="addLaptopForm">
+                        <div class="form-group">
+                            <label>Laptop Name *</label>
+                            <input type="text" id="addName" placeholder="e.g., MacBook Pro 2024" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Price (Rs.) *</label>
+                                <input type="number" id="addPrice" placeholder="249999" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Availability</label>
+                                <select id="addAvailable">
+                                    <option value="true">Available</option>
+                                    <option value="false">Out of Stock</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description *</label>
+                            <textarea id="addDescription" placeholder="Enter laptop description..." required></textarea>
+                        </div>
+                        
+                        <!-- Image URL Only - No File Upload -->
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="text" id="addImageUrl" placeholder="https://example.com/laptop.jpg">
+                            <div class="image-url-hint">
+                                <i class="fas fa-info-circle"></i> 
+                                Paste a direct image URL from the web. Use free image hosting sites like:
+                                <strong>Imgur</strong>, <strong>Postimages</strong>, or <strong>Google Drive</strong> (with share link)
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Featured</label>
+                            <select id="addFeatured">
+                                <option value="true">Yes</option>
+                                <option value="false">No</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%; padding:14px; margin-top:8px;" id="addBtn">
+                            <i class="fas fa-save"></i> Add Laptop
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ==================== QUERIES ==================== -->
+            <div class="section" id="section-queries">
+                <div class="section-header">
+                    <h2>Customer Queries</h2>
+                </div>
+                <div class="table-container" id="queriesTableContainer">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading queries...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- EDIT LAPTOP MODAL -->
+<!-- ============================================ -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal">
+        <h2>Edit Laptop</h2>
+        <p class="subtitle">Update laptop details</p>
+        <form id="editLaptopForm">
+            <input type="hidden" id="editId">
+            <div class="form-group">
+                <label>Laptop Name *</label>
+                <input type="text" id="editName" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Price (Rs.) *</label>
+                    <input type="number" id="editPrice" required>
+                </div>
+                <div class="form-group">
+                    <label>Availability</label>
+                    <select id="editAvailable">
+                        <option value="true">Available</option>
+                        <option value="false">Out of Stock</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Description *</label>
+                <textarea id="editDescription" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Image URL (leave empty to keep current)</label>
+                <input type="text" id="editImageUrl" placeholder="https://example.com/laptop.jpg">
+            </div>
+            <div class="form-group">
+                <label>Featured</label>
+                <select id="editFeatured">
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+                <button type="submit" class="btn-save"><i class="fas fa-save"></i> Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- QUERY DETAIL MODAL -->
+<!-- ============================================ -->
+<div class="modal-overlay" id="queryModal">
+    <div class="modal" style="max-width: 600px;">
+        <h2><i class="fas fa-envelope" style="color: #2196f3;"></i> Query Details</h2>
+        <p class="subtitle">Full message from customer</p>
+        
+        <div style="margin-bottom: 20px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                <div class="query-detail-box">
+                    <div class="label">Name</div>
+                    <div class="value" id="queryDetailName">-</div>
+                </div>
+                <div class="query-detail-box">
+                    <div class="label">Email</div>
+                    <div class="value" id="queryDetailEmail">-</div>
+                </div>
+            </div>
+            <div class="query-detail-box">
+                <div class="label">Subject</div>
+                <div class="value" id="queryDetailSubject">-</div>
+            </div>
+            <div class="query-detail-box">
+                <div class="label">Status</div>
+                <div id="queryDetailStatus">-</div>
+            </div>
+            <div class="query-message-box">
+                <div class="label">Message</div>
+                <div class="message-content" id="queryDetailMessage">-</div>
+            </div>
+            <div style="font-size: 0.8rem; color: #999; margin-top: 12px;" id="queryDetailDate">-</div>
+        </div>
+        
+        <div class="form-actions">
+            <button type="button" class="btn-cancel" onclick="closeQueryModal()">
+                <i class="fas fa-times"></i> Close
+            </button>
+            <button type="button" class="btn-success" onclick="markQueryReadFromModal()" id="queryModalReadBtn">
+                <i class="fas fa-check"></i> Mark as Read
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- FIREBASE & SCRIPTS -->
+<!-- ============================================ -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>
