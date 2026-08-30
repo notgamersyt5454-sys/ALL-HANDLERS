@@ -1,5 +1,6 @@
 // ========================================
 // MAIN APPLICATION - ALL HANDLERS
+// WITH SUPABASE REALTIME SUPPORT
 // ========================================
 
 // Wait for DOM to load
@@ -12,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize FAQ accordion
     initFaq();
     
-    // Load laptops from Supabase
+    // Load laptops from Supabase with Realtime
     loadLaptops();
 });
 
@@ -28,12 +29,14 @@ function initNavigation() {
             navMenu.classList.toggle('active');
         });
         
+        // Close menu on link click (mobile)
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', function() {
                 navMenu.classList.remove('active');
             });
         });
         
+        // Close menu on outside click
         document.addEventListener('click', function(e) {
             if (!e.target.closest('.navbar')) {
                 navMenu.classList.remove('active');
@@ -53,10 +56,12 @@ function initFaq() {
             const faqItem = this.parentElement;
             const isActive = faqItem.classList.contains('active');
             
+            // Close all other FAQs
             document.querySelectorAll('.faq-item').forEach(item => {
                 item.classList.remove('active');
             });
             
+            // Toggle current FAQ
             if (!isActive) {
                 faqItem.classList.add('active');
             }
@@ -65,8 +70,11 @@ function initFaq() {
 }
 
 // ========================================
-// LOAD LAPTOPS FROM SUPABASE
+// LOAD LAPTOPS WITH REALTIME
 // ========================================
+
+let laptopsChannel = null; // Store channel reference for cleanup
+
 async function loadLaptops() {
     const grid = document.getElementById('laptopsGrid');
     
@@ -82,6 +90,45 @@ async function loadLaptops() {
             </div>
         `;
         return;
+    }
+    
+    // Remove existing channel if any
+    if (laptopsChannel) {
+        await supabaseClient.removeChannel(laptopsChannel);
+    }
+    
+    // Set up Realtime subscription
+    laptopsChannel = supabaseClient
+        .channel('laptops-changes')
+        .on(
+            'postgres_changes',
+            {
+                event: '*', // Listen to all events: INSERT, UPDATE, DELETE
+                schema: 'public',
+                table: 'laptops'
+            },
+            (payload) => {
+                console.log('🔄 Realtime update received:', payload.eventType, payload.new || payload.old);
+                // Refresh the laptops list when any change happens
+                loadLaptopsData(grid);
+            }
+        )
+        .subscribe((status) => {
+            console.log('📡 Realtime subscription status:', status);
+        });
+    
+    // Initial load
+    await loadLaptopsData(grid);
+}
+
+// ========================================
+// LOAD LAPTOPS DATA FROM SUPABASE
+// ========================================
+
+async function loadLaptopsData(grid) {
+    if (!grid) {
+        grid = document.getElementById('laptopsGrid');
+        if (!grid) return;
     }
     
     try {
@@ -171,3 +218,27 @@ async function loadLaptops() {
         `;
     }
 }
+
+// ========================================
+// OPTIONAL: Manual Refresh Function
+// ========================================
+
+// You can call this from the browser console to manually refresh
+function refreshLaptops() {
+    const grid = document.getElementById('laptopsGrid');
+    if (grid) {
+        loadLaptopsData(grid);
+        console.log('🔄 Manual refresh triggered');
+    }
+}
+
+// ========================================
+// CLEANUP ON PAGE UNLOAD
+// ========================================
+
+window.addEventListener('beforeunload', function() {
+    if (laptopsChannel) {
+        supabaseClient.removeChannel(laptopsChannel);
+        console.log('🧹 Cleaned up Realtime subscription');
+    }
+});
