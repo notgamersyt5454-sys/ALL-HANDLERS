@@ -30,7 +30,6 @@ document.addEventListener('DOMContentLoaded', function() {
     form.addEventListener('submit', function(e) {
         e.preventDefault();
         
-        // Validate all fields
         const isValid = validateAllFields();
         
         if (isValid) {
@@ -95,10 +94,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // ========================================
-    // SUBMIT FORM TO FIREBASE
+    // SUBMIT FORM TO SUPABASE
     // ========================================
     
-    function submitForm() {
+    async function submitForm() {
         const name = document.getElementById('contactName').value.trim();
         const email = document.getElementById('contactEmail').value.trim();
         const subject = document.getElementById('contactSubject').value;
@@ -108,51 +107,51 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
         
-        // Prepare data for Firebase
-        const queryData = {
-            name: name,
-            email: email,
-            subject: subject,
-            message: message,
-            status: 'new',
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        };
-        
-        // Send to Firestore
-        const db = firebase.firestore();
-        
-        db.collection('queries').add(queryData)
-            .then(function(docRef) {
-                console.log('Query saved with ID:', docRef.id);
-                
-                // Show success message
-                successDiv.style.display = 'block';
-                form.reset();
-                
-                // Reset button
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
-                
-                // Remove error states
-                document.querySelectorAll('.form-group').forEach(el => {
-                    el.classList.remove('has-error');
-                });
-                
-                // Scroll to success message
-                successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                
-                // Hide success after 10 seconds
-                setTimeout(function() {
-                    successDiv.style.display = 'none';
-                }, 10000);
-            })
-            .catch(function(error) {
-                console.error('Error saving query:', error);
-                alert('❌ Error sending message: ' + error.message);
-                
-                // Reset button
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+        try {
+            // Send to Supabase
+            const { data, error } = await supabaseClient
+                .from('queries')
+                .insert([{
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    message: message,
+                    status: 'new'
+                }])
+                .select();
+            
+            if (error) throw error;
+            
+            console.log('Query saved successfully');
+            
+            // Show success message
+            successDiv.style.display = 'block';
+            form.reset();
+            
+            // Reset button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+            
+            // Remove error states
+            document.querySelectorAll('.form-group').forEach(el => {
+                el.classList.remove('has-error');
             });
+            
+            // Scroll to success message
+            successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Hide success after 10 seconds
+            setTimeout(function() {
+                successDiv.style.display = 'none';
+            }, 10000);
+            
+        } catch (error) {
+            console.error('Error saving query:', error);
+            alert('❌ Error sending message: ' + error.message);
+            
+            // Reset button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+        }
     }
 });

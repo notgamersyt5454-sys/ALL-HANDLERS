@@ -13,25 +13,21 @@ let currentQueryId = null;
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Admin dashboard loaded');
     
-    firebase.auth().onAuthStateChanged(function(user) {
-        console.log('Auth state changed:', user ? 'Logged in' : 'Logged out');
-        if (user) {
-            currentUser = user;
-            showDashboard(user);
-        } else {
-            showLogin();
-        }
-    });
+    // Check session
+    checkSession();
     
+    // Login form
     document.getElementById('loginForm').addEventListener('submit', function(e) {
         e.preventDefault();
         loginUser();
     });
     
+    // Logout
     document.getElementById('logoutBtn').addEventListener('click', function() {
         logoutUser();
     });
     
+    // Sidebar navigation
     document.querySelectorAll('.nav-item').forEach(item => {
         item.addEventListener('click', function() {
             const section = this.dataset.section;
@@ -39,11 +35,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
+    // Add laptop form
     document.getElementById('addLaptopForm').addEventListener('submit', function(e) {
         e.preventDefault();
         addLaptop();
     });
     
+    // Edit laptop form
     document.getElementById('editLaptopForm').addEventListener('submit', function(e) {
         e.preventDefault();
         updateLaptop();
@@ -51,10 +49,31 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // ========================================
+// SESSION CHECK
+// ========================================
+
+async function checkSession() {
+    try {
+        const { data: { session }, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        
+        if (session) {
+            currentUser = session.user;
+            showDashboard(session.user);
+        } else {
+            showLogin();
+        }
+    } catch (error) {
+        console.error('Session error:', error);
+        showLogin();
+    }
+}
+
+// ========================================
 // AUTHENTICATION
 // ========================================
 
-function loginUser() {
+async function loginUser() {
     const email = document.getElementById('loginEmail').value;
     const password = document.getElementById('loginPassword').value;
     const btn = document.getElementById('loginBtn');
@@ -66,27 +85,37 @@ function loginUser() {
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
     
-    firebase.auth().signInWithEmailAndPassword(email, password)
-        .then(function() {
-            successEl.textContent = '✅ Login successful! Redirecting...';
-            successEl.style.display = 'block';
-            btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
-            btn.disabled = false;
-        })
-        .catch(function(error) {
-            errorEl.textContent = '❌ ' + error.message;
-            errorEl.style.display = 'block';
-            btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
-            btn.disabled = false;
+    try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
         });
+        
+        if (error) throw error;
+        
+        successEl.textContent = '✅ Login successful! Redirecting...';
+        successEl.style.display = 'block';
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+        btn.disabled = false;
+        
+        currentUser = data.user;
+        showDashboard(data.user);
+        
+    } catch (error) {
+        errorEl.textContent = '❌ ' + error.message;
+        errorEl.style.display = 'block';
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+        btn.disabled = false;
+    }
 }
 
-function logoutUser() {
-    firebase.auth().signOut().then(function() {
+async function logoutUser() {
+    try {
+        await supabaseClient.auth.signOut();
         showLogin();
-    }).catch(function(error) {
+    } catch (error) {
         alert('Error logging out: ' + error.message);
-    });
+    }
 }
 
 function showLogin() {
@@ -134,40 +163,55 @@ function showAddSection() {
 // DASHBOARD STATS
 // ========================================
 
-function loadDashboardStats() {
-    const db = firebase.firestore();
-    
-    db.collection('laptops').get().then(snapshot => {
-        document.getElementById('totalLaptops').textContent = snapshot.size;
+async function loadDashboardStats() {
+    try {
+        // Count laptops
+        const { count: totalCount, error: laptopError } = await supabaseClient
+            .from('laptops')
+            .select('*', { count: 'exact', head: true });
         
-        let featured = 0;
-        let available = 0;
-        snapshot.forEach(doc => {
-            const data = doc.data();
-            if (data.featured) featured++;
-            if (data.available !== false) available++;
-        });
+        if (!laptopError) {
+            document.getElementById('totalLaptops').textContent = totalCount || 0;
+        }
         
-        document.getElementById('featuredLaptops').textContent = featured;
-        document.getElementById('availableLaptops').textContent = available;
-    }).catch(function(error) {
+        // Count featured
+        const { count: featuredCount } = await supabaseClient
+            .from('laptops')
+            .select('*', { count: 'exact', head: true })
+            .eq('featured', true);
+        
+        if (!laptopError) {
+            document.getElementById('featuredLaptops').textContent = featuredCount || 0;
+        }
+        
+        // Count available
+        const { count: availableCount } = await supabaseClient
+            .from('laptops')
+            .select('*', { count: 'exact', head: true })
+            .eq('available', true);
+        
+        if (!laptopError) {
+            document.getElementById('availableLaptops').textContent = availableCount || 0;
+        }
+        
+        // Count queries
+        const { count: queryCount } = await supabaseClient
+            .from('queries')
+            .select('*', { count: 'exact', head: true });
+        
+        document.getElementById('totalQueries').textContent = queryCount || 0;
+        
+    } catch (error) {
         console.error('Error loading stats:', error);
-    });
-    
-    db.collection('queries').get().then(snapshot => {
-        document.getElementById('totalQueries').textContent = snapshot.size;
-    }).catch(function(error) {
-        console.error('Error loading queries:', error);
-    });
+    }
 }
 
 // ========================================
 // LAPTOP MANAGEMENT
 // ========================================
 
-function loadLaptops() {
+async function loadLaptops() {
     const container = document.getElementById('laptopsTableContainer');
-    const db = firebase.firestore();
     
     container.innerHTML = `
         <div class="loading">
@@ -176,10 +220,15 @@ function loadLaptops() {
         </div>
     `;
     
-    db.collection('laptops').orderBy('createdAt', 'desc').onSnapshot(function(snapshot) {
-        console.log('Laptops loaded:', snapshot.size);
+    try {
+        const { data: laptops, error } = await supabaseClient
+            .from('laptops')
+            .select('*')
+            .order('created_at', { ascending: false });
         
-        if (snapshot.empty) {
+        if (error) throw error;
+        
+        if (!laptops || laptops.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">
                     <i class="fas fa-laptop"></i>
@@ -205,23 +254,19 @@ function loadLaptops() {
                 <tbody>
         `;
         
-        allLaptops = [];
-        snapshot.forEach(doc => {
-            const data = doc.data();
-            const id = doc.id;
-            allLaptops.push({ id, ...data });
-            
-            const price = data.price ? Number(data.price).toLocaleString() : '0';
-            const available = data.available !== false;
+        allLaptops = laptops;
+        laptops.forEach(laptop => {
+            const price = laptop.price ? Number(laptop.price).toLocaleString() : '0';
+            const available = laptop.available !== false;
             
             html += `
                 <tr>
                     <td>
                         <div class="laptop-thumb">
-                            ${data.imageUrl ? `<img src="${data.imageUrl}" alt="${data.name}">` : '<i class="fas fa-laptop"></i>'}
+                            ${laptop.image_url ? `<img src="${laptop.image_url}" alt="${laptop.name}">` : '<i class="fas fa-laptop"></i>'}
                         </div>
                     </td>
-                    <td><strong>${data.name || 'Unnamed'}</strong></td>
+                    <td><strong>${laptop.name || 'Unnamed'}</strong></td>
                     <td>Rs. ${price}</td>
                     <td>
                         <span class="badge ${available ? 'badge-success' : 'badge-danger'}">
@@ -229,16 +274,16 @@ function loadLaptops() {
                         </span>
                     </td>
                     <td>
-                        <span class="badge ${data.featured ? 'badge-warning' : 'badge-info'}">
-                            ${data.featured ? '⭐ Featured' : 'Standard'}
+                        <span class="badge ${laptop.featured ? 'badge-warning' : 'badge-info'}">
+                            ${laptop.featured ? '⭐ Featured' : 'Standard'}
                         </span>
                     </td>
                     <td>
                         <div class="actions">
-                            <button class="edit-btn" onclick="showEditModal('${id}')">
+                            <button class="edit-btn" onclick="showEditModal('${laptop.id}')">
                                 <i class="fas fa-edit"></i> Edit
                             </button>
-                            <button class="delete-btn" onclick="deleteLaptop('${id}')">
+                            <button class="delete-btn" onclick="deleteLaptop('${laptop.id}')">
                                 <i class="fas fa-trash"></i> Delete
                             </button>
                         </div>
@@ -250,7 +295,8 @@ function loadLaptops() {
         html += '</tbody></table>';
         container.innerHTML = html;
         loadDashboardStats();
-    }, function(error) {
+        
+    } catch (error) {
         console.error('Error loading laptops:', error);
         container.innerHTML = `
             <div class="empty-state error">
@@ -258,15 +304,14 @@ function loadLaptops() {
                 <p>Error loading laptops: ${error.message}</p>
             </div>
         `;
-    });
+    }
 }
 
 // ========================================
-// ADD LAPTOP - URL Only
+// ADD LAPTOP
 // ========================================
 
-function addLaptop() {
-    const db = firebase.firestore();
+async function addLaptop() {
     const btn = document.getElementById('addBtn');
     
     const name = document.getElementById('addName').value.trim();
@@ -284,29 +329,32 @@ function addLaptop() {
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
     
-    const data = {
-        name: name,
-        price: price,
-        description: description,
-        available: available,
-        featured: featured,
-        imageUrl: imageUrl || '',
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    };
-    
-    db.collection('laptops').add(data)
-        .then(function() {
-            alert('✅ Laptop added successfully!');
-            document.getElementById('addLaptopForm').reset();
-            btn.innerHTML = '<i class="fas fa-save"></i> Add Laptop';
-            btn.disabled = false;
-            showSection('laptops');
-        })
-        .catch(function(error) {
-            alert('❌ Error adding laptop: ' + error.message);
-            btn.innerHTML = '<i class="fas fa-save"></i> Add Laptop';
-            btn.disabled = false;
-        });
+    try {
+        const { data, error } = await supabaseClient
+            .from('laptops')
+            .insert([{
+                name: name,
+                price: price,
+                description: description,
+                available: available,
+                featured: featured,
+                image_url: imageUrl || ''
+            }])
+            .select();
+        
+        if (error) throw error;
+        
+        alert('✅ Laptop added successfully!');
+        document.getElementById('addLaptopForm').reset();
+        btn.innerHTML = '<i class="fas fa-save"></i> Add Laptop';
+        btn.disabled = false;
+        showSection('laptops');
+        
+    } catch (error) {
+        alert('❌ Error adding laptop: ' + error.message);
+        btn.innerHTML = '<i class="fas fa-save"></i> Add Laptop';
+        btn.disabled = false;
+    }
 }
 
 // ========================================
@@ -321,7 +369,7 @@ function showEditModal(id) {
     document.getElementById('editName').value = laptop.name || '';
     document.getElementById('editPrice').value = laptop.price || '';
     document.getElementById('editDescription').value = laptop.description || '';
-    document.getElementById('editImageUrl').value = laptop.imageUrl || '';
+    document.getElementById('editImageUrl').value = laptop.image_url || '';
     document.getElementById('editAvailable').value = laptop.available !== false ? 'true' : 'false';
     document.getElementById('editFeatured').value = laptop.featured ? 'true' : 'false';
     
@@ -332,8 +380,7 @@ function closeEditModal() {
     document.getElementById('editModal').classList.remove('active');
 }
 
-function updateLaptop() {
-    const db = firebase.firestore();
+async function updateLaptop() {
     const id = document.getElementById('editId').value;
     const btn = document.querySelector('#editLaptopForm button[type="submit"]');
     
@@ -347,7 +394,7 @@ function updateLaptop() {
     
     const imageUrl = document.getElementById('editImageUrl').value.trim();
     if (imageUrl) {
-        data.imageUrl = imageUrl;
+        data.image_url = imageUrl;
     }
     
     if (!data.name || !data.price || !data.description) {
@@ -358,38 +405,48 @@ function updateLaptop() {
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
     
-    db.collection('laptops').doc(id).update(data)
-        .then(function() {
-            alert('✅ Laptop updated successfully!');
-            closeEditModal();
-            btn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
-            btn.disabled = false;
-        })
-        .catch(function(error) {
-            alert('❌ Error updating laptop: ' + error.message);
-            btn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
-            btn.disabled = false;
-        });
+    try {
+        const { error } = await supabaseClient
+            .from('laptops')
+            .update(data)
+            .eq('id', id);
+        
+        if (error) throw error;
+        
+        alert('✅ Laptop updated successfully!');
+        closeEditModal();
+        btn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+        btn.disabled = false;
+        
+    } catch (error) {
+        alert('❌ Error updating laptop: ' + error.message);
+        btn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+        btn.disabled = false;
+    }
 }
 
 // ========================================
 // DELETE LAPTOP
 // ========================================
 
-function deleteLaptop(id) {
+async function deleteLaptop(id) {
     const laptop = allLaptops.find(l => l.id === id);
     if (!laptop) return;
     
     if (confirm(`Are you sure you want to delete "${laptop.name}"? This action cannot be undone.`)) {
-        const db = firebase.firestore();
-        
-        db.collection('laptops').doc(id).delete()
-            .then(function() {
-                alert('✅ Laptop deleted successfully!');
-            })
-            .catch(function(error) {
-                alert('❌ Error deleting laptop: ' + error.message);
-            });
+        try {
+            const { error } = await supabaseClient
+                .from('laptops')
+                .delete()
+                .eq('id', id);
+            
+            if (error) throw error;
+            
+            alert('✅ Laptop deleted successfully!');
+            
+        } catch (error) {
+            alert('❌ Error deleting laptop: ' + error.message);
+        }
     }
 }
 
@@ -397,9 +454,8 @@ function deleteLaptop(id) {
 // CUSTOMER QUERIES
 // ========================================
 
-function loadQueries() {
+async function loadQueries() {
     const container = document.getElementById('queriesTableContainer');
-    const db = firebase.firestore();
     
     container.innerHTML = `
         <div class="loading">
@@ -408,10 +464,15 @@ function loadQueries() {
         </div>
     `;
     
-    db.collection('queries').orderBy('createdAt', 'desc').onSnapshot(function(snapshot) {
-        console.log('Queries loaded:', snapshot.size);
+    try {
+        const { data: queries, error } = await supabaseClient
+            .from('queries')
+            .select('*')
+            .order('created_at', { ascending: false });
         
-        if (snapshot.empty) {
+        if (error) throw error;
+        
+        if (!queries || queries.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">
                     <i class="fas fa-envelope"></i>
@@ -436,12 +497,9 @@ function loadQueries() {
                 <tbody>
         `;
         
-        snapshot.forEach(doc => {
-            const data = doc.data();
-            const id = doc.id;
-            
-            const date = data.createdAt ? new Date(data.createdAt.toDate()).toLocaleDateString() : 'N/A';
-            const status = data.status || 'new';
+        queries.forEach(query => {
+            const date = query.created_at ? new Date(query.created_at).toLocaleDateString() : 'N/A';
+            const status = query.status || 'new';
             
             let statusBadge = '';
             let statusLabel = '';
@@ -461,19 +519,19 @@ function loadQueries() {
             
             html += `
                 <tr>
-                    <td><strong>${data.name || 'Unknown'}</strong></td>
-                    <td>${data.email || 'N/A'}</td>
-                    <td>${data.subject || 'No subject'}</td>
+                    <td><strong>${query.name || 'Unknown'}</strong></td>
+                    <td>${query.email || 'N/A'}</td>
+                    <td>${query.subject || 'No subject'}</td>
                     <td>
                         <span class="badge ${statusBadge}">${statusLabel}</span>
                     </td>
                     <td>${date}</td>
                     <td>
                         <div class="actions">
-                            <button class="edit-btn" onclick="showQueryDetail('${id}')">
+                            <button class="edit-btn" onclick="showQueryDetail('${query.id}')">
                                 <i class="fas fa-eye"></i> View
                             </button>
-                            <button class="delete-btn" onclick="deleteQuery('${id}')">
+                            <button class="delete-btn" onclick="deleteQuery('${query.id}')">
                                 <i class="fas fa-trash"></i> Delete
                             </button>
                         </div>
@@ -484,51 +542,67 @@ function loadQueries() {
         
         html += '</tbody></table>';
         container.innerHTML = html;
-    });
+        
+    } catch (error) {
+        console.error('Error loading queries:', error);
+        container.innerHTML = `
+            <div class="empty-state error">
+                <i class="fas fa-exclamation-circle"></i>
+                <p>Error loading queries: ${error.message}</p>
+            </div>
+        `;
+    }
 }
 
-function showQueryDetail(id) {
-    const db = firebase.firestore();
-    currentQueryId = id;
-    
-    db.collection('queries').doc(id).get().then(function(doc) {
-        if (doc.exists) {
-            const data = doc.data();
-            
-            document.getElementById('queryDetailName').textContent = data.name || 'Unknown';
-            document.getElementById('queryDetailEmail').textContent = data.email || 'N/A';
-            document.getElementById('queryDetailSubject').textContent = data.subject || 'No subject';
-            document.getElementById('queryDetailMessage').textContent = data.message || 'No message';
-            
-            const status = data.status || 'new';
-            let statusHtml = '';
-            if (status === 'new') { 
-                statusHtml = '<span class="badge badge-warning">🟡 NEW</span>'; 
-            } else if (status === 'read') { 
-                statusHtml = '<span class="badge badge-info">🔵 READ</span>'; 
-            } else if (status === 'replied') { 
-                statusHtml = '<span class="badge badge-success">✅ REPLIED</span>'; 
-            } else { 
-                statusHtml = '<span class="badge badge-danger">❌ CLOSED</span>'; 
-            }
-            document.getElementById('queryDetailStatus').innerHTML = statusHtml;
-            
-            const date = data.createdAt ? new Date(data.createdAt.toDate()).toLocaleString() : 'N/A';
-            document.getElementById('queryDetailDate').textContent = '📅 ' + date;
-            
-            const readBtn = document.getElementById('queryModalReadBtn');
-            if (status === 'new') {
-                readBtn.style.display = 'inline-block';
-                readBtn.innerHTML = '<i class="fas fa-check"></i> Mark as Read';
-            } else {
-                readBtn.style.display = 'none';
-            }
-            
-            document.getElementById('queryModal').classList.add('active');
+// ========================================
+// QUERY DETAIL MODAL
+// ========================================
+
+async function showQueryDetail(id) {
+    try {
+        const { data: query, error } = await supabaseClient
+            .from('queries')
+            .select('*')
+            .eq('id', id)
+            .single();
+        
+        if (error) throw error;
+        
+        document.getElementById('queryDetailName').textContent = query.name || 'Unknown';
+        document.getElementById('queryDetailEmail').textContent = query.email || 'N/A';
+        document.getElementById('queryDetailSubject').textContent = query.subject || 'No subject';
+        document.getElementById('queryDetailMessage').textContent = query.message || 'No message';
+        
+        const status = query.status || 'new';
+        let statusHtml = '';
+        if (status === 'new') { 
+            statusHtml = '<span class="badge badge-warning">🟡 NEW</span>'; 
+        } else if (status === 'read') { 
+            statusHtml = '<span class="badge badge-info">🔵 READ</span>'; 
+        } else if (status === 'replied') { 
+            statusHtml = '<span class="badge badge-success">✅ REPLIED</span>'; 
+        } else { 
+            statusHtml = '<span class="badge badge-danger">❌ CLOSED</span>'; 
         }
-    }).catch(function(error) {
+        document.getElementById('queryDetailStatus').innerHTML = statusHtml;
+        
+        const date = query.created_at ? new Date(query.created_at).toLocaleString() : 'N/A';
+        document.getElementById('queryDetailDate').textContent = '📅 ' + date;
+        
+        const readBtn = document.getElementById('queryModalReadBtn');
+        if (status === 'new') {
+            readBtn.style.display = 'inline-block';
+            readBtn.innerHTML = '<i class="fas fa-check"></i> Mark as Read';
+        } else {
+            readBtn.style.display = 'none';
+        }
+        
+        currentQueryId = id;
+        document.getElementById('queryModal').classList.add('active');
+        
+    } catch (error) {
         alert('Error loading query: ' + error.message);
-    });
+    }
 }
 
 function closeQueryModal() {
@@ -536,29 +610,39 @@ function closeQueryModal() {
     currentQueryId = null;
 }
 
-function markQueryReadFromModal() {
+async function markQueryReadFromModal() {
     if (!currentQueryId) return;
     
-    const db = firebase.firestore();
-    db.collection('queries').doc(currentQueryId).update({
-        status: 'read'
-    }).then(function() {
+    try {
+        const { error } = await supabaseClient
+            .from('queries')
+            .update({ status: 'read' })
+            .eq('id', currentQueryId);
+        
+        if (error) throw error;
+        
         alert('✅ Query marked as read!');
         closeQueryModal();
-    }).catch(function(error) {
+        
+    } catch (error) {
         alert('❌ Error: ' + error.message);
-    });
+    }
 }
 
-function deleteQuery(id) {
+async function deleteQuery(id) {
     if (confirm('Are you sure you want to delete this query?')) {
-        const db = firebase.firestore();
-        db.collection('queries').doc(id).delete()
-            .then(function() {
-                alert('✅ Query deleted successfully!');
-            })
-            .catch(function(error) {
-                alert('❌ Error: ' + error.message);
-            });
+        try {
+            const { error } = await supabaseClient
+                .from('queries')
+                .delete()
+                .eq('id', id);
+            
+            if (error) throw error;
+            
+            alert('✅ Query deleted successfully!');
+            
+        } catch (error) {
+            alert('❌ Error: ' + error.message);
+        }
     }
 }

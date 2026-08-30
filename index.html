@@ -21,9 +21,6 @@
     <link rel="stylesheet" href="css/style.css">
     
     <style>
-        /* ========================================
-           HERO SLIDER STYLES
-           ======================================== */
         .hero-slider {
             position: relative;
             height: 600px;
@@ -158,7 +155,6 @@
             transform: translateY(-2px);
         }
         
-        /* Slider Dots */
         .slider-dots {
             position: absolute;
             bottom: 30px;
@@ -188,7 +184,6 @@
             background: rgba(255,255,255,0.6);
         }
         
-        /* Slider Arrows */
         .slider-arrow {
             position: absolute;
             top: 50%;
@@ -219,9 +214,6 @@
             right: 20px;
         }
         
-        /* ========================================
-           STATS BAR
-           ======================================== */
         .stats-bar {
             background: white;
             padding: 60px 0;
@@ -252,14 +244,10 @@
             margin-top: 4px;
         }
         
-        /* ========================================
-           RESPONSIVE
-           ======================================== */
         @media (max-width: 1024px) {
             .slide-text h1 {
                 font-size: 2.8rem;
             }
-            
             .slide-image .image-placeholder {
                 width: 300px;
                 height: 220px;
@@ -272,50 +260,40 @@
                 height: auto;
                 min-height: 500px;
             }
-            
             .slide-content {
                 grid-template-columns: 1fr;
                 text-align: center;
                 gap: 30px;
                 padding: 40px 20px;
             }
-            
             .slide-text p {
                 margin: 0 auto 24px;
             }
-            
             .slide-text h1 {
                 font-size: 2.2rem;
             }
-            
             .slide-image .image-placeholder {
                 width: 200px;
                 height: 160px;
                 font-size: 3rem;
             }
-            
             .slide {
                 padding: 20px;
             }
-            
             .slider-arrow {
                 width: 40px;
                 height: 40px;
                 font-size: 1rem;
             }
-            
             .slider-arrow.prev { left: 8px; }
             .slider-arrow.next { right: 8px; }
-            
             .stats-grid-bar {
                 grid-template-columns: 1fr 1fr;
                 gap: 20px;
             }
-            
             .stat-item .stat-number {
                 font-size: 2rem;
             }
-            
             .hero-buttons {
                 justify-content: center;
             }
@@ -325,13 +303,11 @@
             .slide-text h1 {
                 font-size: 1.8rem;
             }
-            
             .slide-image .image-placeholder {
                 width: 150px;
                 height: 120px;
                 font-size: 2.5rem;
             }
-            
             .stats-grid-bar {
                 grid-template-columns: 1fr;
                 gap: 16px;
@@ -368,12 +344,9 @@
         </div>
     </nav>
 
-    <!-- ======================================== -->
     <!-- HERO SLIDER -->
-    <!-- ======================================== -->
     <section class="hero-slider">
         <div class="slider-container">
-            <!-- Slide 1 -->
             <div class="slide active">
                 <div class="slide-content">
                     <div class="slide-text">
@@ -396,7 +369,6 @@
                 </div>
             </div>
             
-            <!-- Slide 2 -->
             <div class="slide">
                 <div class="slide-content">
                     <div class="slide-text">
@@ -419,7 +391,6 @@
                 </div>
             </div>
             
-            <!-- Slide 3 -->
             <div class="slide">
                 <div class="slide-content">
                     <div class="slide-text">
@@ -442,7 +413,6 @@
                 </div>
             </div>
             
-            <!-- Slider Controls -->
             <button class="slider-arrow prev" onclick="changeSlide(-1)">
                 <i class="fas fa-chevron-left"></i>
             </button>
@@ -450,7 +420,6 @@
                 <i class="fas fa-chevron-right"></i>
             </button>
             
-            <!-- Dots -->
             <div class="slider-dots">
                 <button class="slider-dot active" onclick="goToSlide(0)"></button>
                 <button class="slider-dot" onclick="goToSlide(1)"></button>
@@ -459,9 +428,7 @@
         </div>
     </section>
 
-    <!-- ======================================== -->
     <!-- STATS BAR -->
-    <!-- ======================================== -->
     <section class="stats-bar">
         <div class="container">
             <div class="stats-grid-bar">
@@ -485,9 +452,7 @@
         </div>
     </section>
 
-    <!-- ======================================== -->
     <!-- LAPTOPS SECTION -->
-    <!-- ======================================== -->
     <section id="laptops" class="laptops-section">
         <div class="container">
             <div class="section-header">
@@ -495,7 +460,6 @@
                 <p>Browse our curated collection of premium laptops</p>
             </div>
             <div class="laptops-grid" id="laptopsGrid">
-                <!-- Laptops will be loaded here from Firebase -->
                 <div class="loading-spinner">
                     <i class="fas fa-spinner fa-spin"></i>
                     <p>Loading laptops...</p>
@@ -504,9 +468,7 @@
         </div>
     </section>
 
-    <!-- ======================================== -->
     <!-- WHY CHOOSE US -->
-    <!-- ======================================== -->
     <section class="features-section">
         <div class="container">
             <div class="section-header">
@@ -546,9 +508,7 @@
         </div>
     </section>
 
-    <!-- ======================================== -->
     <!-- FAQ SECTION -->
-    <!-- ======================================== -->
     <section id="faq" class="faq-section">
         <div class="container">
             <div class="section-header">
@@ -614,9 +574,7 @@
         </div>
     </section>
 
-    <!-- ======================================== -->
     <!-- CONTACT SECTION -->
-    <!-- ======================================== -->
     <section class="contact-section">
         <div class="container">
             <div class="contact-content">
@@ -640,9 +598,7 @@
         </div>
     </section>
 
-    <!-- ======================================== -->
     <!-- FOOTER -->
-    <!-- ======================================== -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
@@ -680,17 +636,14 @@
     </footer>
 
     <!-- ======================================== -->
-    <!-- FIREBASE SDK -->
+    <!-- SUPABASE SDK -->
     <!-- ======================================== -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <!-- ======================================== -->
-    <!-- JAVASCRIPT -->
+    <!-- JAVASCRIPT - UPDATED FOR SUPABASE -->
     <!-- ======================================== -->
-    <script src="js/firebase-config.js"></script>
+    <script src="js/supabase-config.js"></script>
     <script src="js/main.js"></script>
     
     <!-- Slider Script -->
@@ -730,7 +683,6 @@
             }, 5000);
         }
         
-        // Auto-slide on load
         document.addEventListener('DOMContentLoaded', function() {
             resetInterval();
         });

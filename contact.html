@@ -5,22 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - ALL HANDLERS</title>
     
-    <!-- SEO Meta Tags -->
     <meta name="description" content="Contact ALL HANDLERS for laptop inquiries, questions, and support. We're here to help you find the perfect laptop.">
     
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
     
     <style>
-        /* ========================================
-           CONTACT PAGE SPECIFIC STYLES
-           ======================================== */
         .contact-page {
             padding: 80px 0;
             background: var(--bg-gray);
@@ -239,9 +231,6 @@
             color: #2e7d32;
         }
         
-        /* ========================================
-           RESPONSIVE
-           ======================================== */
         @media (max-width: 768px) {
             .contact-wrapper {
                 grid-template-columns: 1fr;
@@ -343,14 +332,12 @@
                     <h2>Send a Message</h2>
                     <p class="form-subtitle">Fill out the form below and we'll get back to you soon.</p>
                     
-                    <!-- Success Message -->
                     <div class="form-success" id="formSuccess">
                         <i class="fas fa-check-circle" style="color: #4caf50;"></i>
                         <h3>Message Sent!</h3>
                         <p>Thank you for contacting ALL HANDLERS. We'll get back to you within 24 hours.</p>
                     </div>
                     
-                    <!-- Contact Form -->
                     <form id="contactForm">
                         <div class="form-group" id="nameGroup">
                             <label>Full Name <span class="required">*</span></label>
@@ -430,13 +417,15 @@
         </div>
     </footer>
 
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <!-- ======================================== -->
+    <!-- SUPABASE SDK -->
+    <!-- ======================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- JavaScript -->
-    <script src="js/firebase-config.js"></script>
+    <!-- ======================================== -->
+    <!-- JAVASCRIPT - UPDATED FOR SUPABASE -->
+    <!-- ======================================== -->
+    <script src="js/supabase-config.js"></script>
     <script src="js/contact.js"></script>
 </body>
 </html>
