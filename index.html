@@ -3,689 +3,2307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ALL HANDLERS — Premium Laptops</title>
-    
+
     <!-- SEO Meta Tags -->
     <meta name="description" content="ALL HANDLERS - Premium laptops with better prices and smarter choices. Shop the latest laptops online.">
     <meta property="og:title" content="ALL HANDLERS — Premium Laptops">
     <meta property="og:description" content="Premium laptops with better prices and smarter choices.">
     <meta property="og:type" content="website">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Existing CSS -->
     <link rel="stylesheet" href="css/style.css">
-    
+
     <style>
+
+        /* =========================================================
+           PREMIUM ALL HANDLERS HOMEPAGE
+           Existing functionality preserved
+        ========================================================= */
+
+        :root {
+            --gold: #d89b18;
+            --gold-light: #f5b52b;
+            --dark: #101418;
+            --dark-2: #171c22;
+            --text: #20242a;
+            --muted: #73777d;
+            --white: #ffffff;
+            --border: #e9e9e9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            color: var(--text);
+            background: #fff;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+
+        /* =========================================================
+           PREMIUM NAVBAR
+        ========================================================= */
+
+        .navbar {
+            position: relative;
+            z-index: 1000;
+            height: 78px;
+            background: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid #ededed;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .navbar .container {
+            height: 100%;
+            max-width: 1240px;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--gold);
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .brand-icon i {
+            transform: rotate(-45deg);
+            color: var(--gold);
+            font-size: 16px;
+        }
+
+        .brand-name {
+            font-family: "Playfair Display", serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #17191c;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 31px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.86rem;
+            color: #5d6065;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #16181b;
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -12px;
+            width: 22px;
+            height: 2px;
+            background: var(--gold);
+            transform: translateX(-50%);
+        }
+
+        .nav-links li:last-child a {
+            color: var(--gold) !important;
+        }
+
+        .nav-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+
+        /* =========================================================
+           HERO SLIDER
+        ========================================================= */
+
         .hero-slider {
             position: relative;
-            height: 600px;
+            height: 650px;
             overflow: hidden;
-            background: linear-gradient(135deg, #0a1929 0%, #0d1f3c 50%, #1a3a6b 100%);
+            background: #15191e;
         }
-        
+
         .slider-container {
-            position: relative;
             width: 100%;
             height: 100%;
+            position: relative;
         }
-        
+
         .slide {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             opacity: 0;
-            transition: opacity 0.8s ease-in-out;
+            visibility: hidden;
+            transition:
+                opacity 0.9s ease,
+                visibility 0.9s ease;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 40px;
+            background-size: cover;
+            background-position: center;
         }
-        
+
+        /* Laptop backgrounds */
+        .slide:nth-child(1) {
+            background-image:
+                linear-gradient(
+                    rgba(8, 12, 17, 0.66),
+                    rgba(8, 12, 17, 0.70)
+                ),
+                url("https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=2000&q=85");
+        }
+
+        .slide:nth-child(2) {
+            background-image:
+                linear-gradient(
+                    rgba(8, 12, 17, 0.65),
+                    rgba(8, 12, 17, 0.72)
+                ),
+                url("https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=2000&q=85");
+        }
+
+        .slide:nth-child(3) {
+            background-image:
+                linear-gradient(
+                    rgba(8, 12, 17, 0.67),
+                    rgba(8, 12, 17, 0.73)
+                ),
+                url("https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=2000&q=85");
+        }
+
         .slide.active {
             opacity: 1;
+            visibility: visible;
         }
-        
+
         .slide-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-            max-width: 1200px;
+            position: relative;
+            z-index: 2;
             width: 100%;
+            max-width: 1120px;
             margin: 0 auto;
             color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
-        
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 13px;
+            color: #f3b629;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-kicker::before,
+        .hero-kicker::after {
+            content: "";
+            width: 42px;
+            height: 1px;
+            background: rgba(245, 181, 43, 0.8);
+        }
+
         .slide-text h1 {
-            font-size: 3.2rem;
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 16px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(3.2rem, 6vw, 5.5rem);
+            line-height: 1.03;
+            font-weight: 700;
+            max-width: 950px;
+            margin: 0 auto 20px;
+            letter-spacing: -2px;
+            text-shadow: 0 5px 30px rgba(0, 0, 0, 0.35);
         }
-        
+
         .slide-text h1 .highlight {
-            color: #2196f3;
+            color: #f4b522;
         }
-        
+
         .slide-text p {
-            font-size: 1.1rem;
-            color: #b0bec5;
-            margin-bottom: 32px;
-            line-height: 1.7;
-            max-width: 500px;
+            max-width: 650px;
+            margin: 0 auto 34px;
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 1rem;
+            line-height: 1.8;
         }
-        
-        .slide-image {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .slide-image .image-placeholder {
-            width: 400px;
-            height: 300px;
-            background: rgba(33, 150, 243, 0.1);
-            border-radius: 20px;
-            border: 2px solid rgba(33, 150, 243, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 6rem;
-            color: rgba(33, 150, 243, 0.3);
-        }
-        
-        .slide-image .image-placeholder i {
-            animation: float 3s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-        }
-        
+
         .hero-buttons {
             display: flex;
-            gap: 16px;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
             flex-wrap: wrap;
         }
-        
+
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 14px 32px;
-            border-radius: 12px;
+            justify-content: center;
+            gap: 9px;
+            min-height: 50px;
+            padding: 14px 28px;
+            border-radius: 4px;
+            font-size: 0.9rem;
             font-weight: 600;
-            font-size: 1rem;
             text-decoration: none;
-            transition: all 0.3s;
             border: none;
             cursor: pointer;
-            font-family: inherit;
+            transition: all 0.3s ease;
         }
-        
+
         .btn-primary {
-            background: #2196f3;
+            background: linear-gradient(135deg, #e9a51a, #f7b525);
             color: white;
-            box-shadow: 0 4px 20px rgba(33, 150, 243, 0.4);
+            box-shadow: 0 10px 30px rgba(231, 166, 25, 0.3);
         }
-        
+
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(33, 150, 243, 0.5);
-            background: #1976d2;
+            box-shadow: 0 14px 35px rgba(231, 166, 25, 0.42);
         }
-        
+
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
             color: white;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
         }
-        
+
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.2);
+            background: white;
+            color: #1b1e22;
             transform: translateY(-2px);
         }
-        
-        .slider-dots {
+
+
+        /* =========================================================
+           HERO QUICK SEARCH / STORE BAR
+        ========================================================= */
+
+        .hero-store-bar {
             position: absolute;
-            bottom: 30px;
+            z-index: 20;
             left: 50%;
+            bottom: 38px;
             transform: translateX(-50%);
+            width: min(900px, calc(100% - 40px));
+            padding: 16px;
+            background: rgba(22, 27, 34, 0.90);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(16px);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 10px;
+        }
+
+        .hero-store-field {
+            min-height: 54px;
+            padding: 9px 15px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             display: flex;
-            gap: 12px;
-            z-index: 10;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
         }
-        
-        .slider-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.3);
-            border: none;
+
+        .hero-store-field span {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            color: #e9ad27;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            margin-bottom: 4px;
+        }
+
+        .hero-store-field strong {
+            color: white;
+            font-size: 0.83rem;
+            font-weight: 500;
+        }
+
+        .hero-store-button {
+            border: 0;
+            padding: 0 24px;
+            border-radius: 5px;
+            background: #f2aa1d;
+            color: white;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: 0.3s;
         }
-        
-        .slider-dot.active {
-            background: #2196f3;
-            transform: scale(1.3);
+
+        .hero-store-button:hover {
+            background: #ffc043;
+            transform: translateY(-1px);
         }
-        
-        .slider-dot:hover {
-            background: rgba(255,255,255,0.6);
-        }
-        
+
+
+        /* =========================================================
+           SLIDER ARROWS
+        ========================================================= */
+
         .slider-arrow {
             position: absolute;
+            z-index: 30;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255,255,255,0.1);
-            color: white;
-            border: none;
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            font-size: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(0, 0, 0, 0.20);
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s;
+        }
+
+        .slider-arrow:hover {
+            background: #e9a51a;
+            border-color: #e9a51a;
+        }
+
+        .slider-arrow.prev {
+            left: 24px;
+        }
+
+        .slider-arrow.next {
+            right: 24px;
+        }
+
+
+        /* =========================================================
+           SLIDER DOTS
+        ========================================================= */
+
+        .slider-dots {
+            position: absolute;
+            z-index: 30;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 9px;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            padding: 0;
+            border: 0;
+            background: rgba(255, 255, 255, 0.4);
             cursor: pointer;
             transition: all 0.3s;
-            z-index: 10;
-            backdrop-filter: blur(10px);
         }
-        
-        .slider-arrow:hover {
-            background: rgba(255,255,255,0.2);
-            transform: translateY(-50%) scale(1.1);
+
+        .slider-dot.active {
+            width: 26px;
+            border-radius: 10px;
+            background: #f3b022;
         }
-        
-        .slider-arrow.prev {
-            left: 20px;
-        }
-        
-        .slider-arrow.next {
-            right: 20px;
-        }
-        
+
+
+        /* =========================================================
+           STATS
+        ========================================================= */
+
         .stats-bar {
             background: white;
-            padding: 60px 0;
-            border-top: 1px solid #e8edf5;
-            border-bottom: 1px solid #e8edf5;
+            padding: 48px 0;
+            border-bottom: 1px solid #eeeeee;
         }
-        
+
+        .stats-bar .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 0 25px;
+        }
+
         .stats-grid-bar {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
             text-align: center;
         }
-        
+
+        .stat-item {
+            position: relative;
+            padding: 0 25px;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 10px;
+            width: 1px;
+            height: 55px;
+            background: #e5e5e5;
+        }
+
         .stat-item .stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #0a1929;
+            font-family: "Playfair Display", serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #171a1e;
         }
-        
+
         .stat-item .stat-number .accent {
-            color: #2196f3;
+            color: var(--gold);
         }
-        
+
         .stat-item .stat-label {
-            color: #666;
-            font-size: 1rem;
-            margin-top: 4px;
+            margin-top: 5px;
+            color: #777b80;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
         }
-        
-        @media (max-width: 1024px) {
-            .slide-text h1 {
-                font-size: 2.8rem;
-            }
-            .slide-image .image-placeholder {
-                width: 300px;
-                height: 220px;
-                font-size: 4rem;
-            }
+
+
+        /* =========================================================
+           GENERAL SECTIONS
+        ========================================================= */
+
+        .laptops-section,
+        .features-section,
+        .faq-section,
+        .contact-section {
+            padding: 95px 0;
         }
-        
-        @media (max-width: 768px) {
+
+        .laptops-section {
+            background: #fafafa;
+        }
+
+        .features-section {
+            background: white;
+        }
+
+        .faq-section {
+            background: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding-left: 25px;
+            padding-right: 25px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-header::before {
+            content: "";
+            display: block;
+            width: 45px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 auto 17px;
+        }
+
+        .section-header h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin: 0 0 12px;
+            color: #181b1f;
+        }
+
+        .section-header p {
+            margin: 0 auto;
+            color: #777;
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================================================
+           LAPTOPS
+        ========================================================= */
+
+        .laptops-grid {
+            min-height: 200px;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            color: #888;
+            padding: 50px;
+        }
+
+        .loading-spinner i {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================================================
+           FEATURES
+        ========================================================= */
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 35px 28px;
+            text-align: center;
+            border: 1px solid #ececec;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(216, 155, 24, 0.45);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
+        }
+
+        .feature-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(216, 155, 24, 0.45);
+            color: var(--gold);
+            border-radius: 50%;
+            font-size: 1.2rem;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 12px;
+            font-family: "Playfair Display", serif;
+            font-size: 1.25rem;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: #777;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+
+        /* =========================================================
+           FAQ
+        ========================================================= */
+
+        .faq-grid {
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            gap: 10px;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid #e9e9e9;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 21px 24px;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            text-align: left;
+            color: #202328;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .faq-question i {
+            color: var(--gold);
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        .faq-answer p {
+            margin: 0;
+            padding: 0 24px 22px;
+            color: #74777c;
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+
+        /* =========================================================
+           CONTACT
+        ========================================================= */
+
+        .contact-section {
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    rgba(14, 18, 23, 0.93),
+                    rgba(14, 18, 23, 0.93)
+                ),
+                url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=80");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .contact-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            color: white;
+        }
+
+        .contact-info h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            margin: 0 0 15px;
+        }
+
+        .contact-info > p {
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 35px;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .contact-item > i {
+            color: var(--gold-light);
+            font-size: 1.3rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-light);
+            margin-bottom: 3px;
+        }
+
+        .contact-item a {
+            text-decoration: none;
+            color: white;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        .footer {
+            background: #0d1013;
+            color: white;
+            padding: 65px 0 20px;
+        }
+
+        .footer .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 45px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            font-family: "Playfair Display", serif;
+            margin-top: 0;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.05rem;
+            color: #e7ad2b;
+        }
+
+        .footer-section p {
+            max-width: 450px;
+            color: #92969b;
+            line-height: 1.7;
+            font-size: 0.88rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-section li {
+            margin-bottom: 11px;
+        }
+
+        .footer-section a {
+            color: #92969b;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: #e7ad2b;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--gold);
+            background: var(--gold);
+            color: white;
+        }
+
+        .footer-bottom {
+            padding-top: 22px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            color: #656a70;
+            font-size: 0.78rem;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 1000px) {
+
+            .nav-links {
+                gap: 18px;
+            }
+
             .hero-slider {
-                height: auto;
-                min-height: 500px;
+                height: 680px;
             }
-            .slide-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 30px;
-                padding: 40px 20px;
+
+            .hero-store-bar {
+                grid-template-columns: 1fr 1fr;
             }
-            .slide-text p {
-                margin: 0 auto 24px;
+
+            .hero-store-button {
+                min-height: 52px;
             }
-            .slide-text h1 {
-                font-size: 2.2rem;
+
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
             }
-            .slide-image .image-placeholder {
-                width: 200px;
-                height: 160px;
-                font-size: 3rem;
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
             }
+
+            .footer-section:first-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                height: 70px;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 70px;
+                display: none;
+                background: white;
+                border-bottom: 1px solid #eee;
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            }
+
+            .nav-menu.active {
+                display: block;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 25px 20px;
+            }
+
+            .nav-links li a {
+                display: block;
+                padding: 13px 0;
+            }
+
+            .nav-links a.active::after {
+                display: none;
+            }
+
+            .hero-slider {
+                height: 720px;
+            }
+
             .slide {
-                padding: 20px;
+                padding: 30px 20px;
+                align-items: flex-start;
+                padding-top: 100px;
             }
+
+            .slide-text h1 {
+                font-size: 3rem;
+                letter-spacing: -1px;
+            }
+
+            .slide-text p {
+                font-size: 0.9rem;
+                max-width: 500px;
+            }
+
+            .hero-store-bar {
+                bottom: 25px;
+                grid-template-columns: 1fr 1fr;
+                width: calc(100% - 30px);
+            }
+
+            .hero-store-field {
+                min-height: 48px;
+            }
+
+            .hero-store-button {
+                grid-column: 1 / -1;
+            }
+
             .slider-arrow {
                 width: 40px;
                 height: 40px;
-                font-size: 1rem;
             }
-            .slider-arrow.prev { left: 8px; }
-            .slider-arrow.next { right: 8px; }
+
+            .slider-arrow.prev {
+                left: 10px;
+            }
+
+            .slider-arrow.next {
+                right: 10px;
+            }
+
             .stats-grid-bar {
                 grid-template-columns: 1fr 1fr;
-                gap: 20px;
+                row-gap: 30px;
             }
-            .stat-item .stat-number {
-                font-size: 2rem;
+
+            .stat-item:nth-child(2)::after {
+                display: none;
             }
-            .hero-buttons {
-                justify-content: center;
+
+            .stat-item:nth-child(3)::after {
+                display: block;
+            }
+
+            .laptops-section,
+            .features-section,
+            .faq-section,
+            .contact-section {
+                padding: 70px 0;
             }
         }
-        
-        @media (max-width: 480px) {
+
+
+        @media (max-width: 560px) {
+
+            .brand-name {
+                font-size: 1rem;
+            }
+
+            .brand-icon {
+                width: 32px;
+                height: 32px;
+            }
+
+            .hero-slider {
+                height: 750px;
+            }
+
+            .slide {
+                padding-top: 75px;
+            }
+
+            .hero-kicker {
+                font-size: 0.62rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-kicker::before,
+            .hero-kicker::after {
+                width: 22px;
+            }
+
             .slide-text h1 {
-                font-size: 1.8rem;
+                font-size: 2.45rem;
             }
-            .slide-image .image-placeholder {
-                width: 150px;
-                height: 120px;
-                font-size: 2.5rem;
+
+            .slide-text p {
+                font-size: 0.84rem;
+                line-height: 1.65;
             }
+
+            .hero-buttons {
+                width: 100%;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .hero-store-bar {
+                grid-template-columns: 1fr;
+                padding: 12px;
+            }
+
+            .hero-store-field {
+                width: 100%;
+            }
+
+            .hero-store-button {
+                grid-column: auto;
+                width: 100%;
+            }
+
             .stats-grid-bar {
                 grid-template-columns: 1fr;
-                gap: 16px;
+            }
+
+            .stat-item::after {
+                display: none !important;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .footer-section:first-child {
+                grid-column: auto;
             }
         }
+
     </style>
 </head>
+
 <body>
-    <!-- Navigation -->
+
+    <!-- =========================================================
+         NAVIGATION
+    ========================================================= -->
+
     <nav class="navbar">
+
         <div class="container">
+
             <div class="nav-brand">
+
                 <a href="index.html">
-                    <span class="brand-icon"><i class="fas fa-laptop"></i></span>
-                    <span class="brand-name">ALL HANDLERS</span>
+
+                    <span class="brand-icon">
+                        <i class="fas fa-laptop"></i>
+                    </span>
+
+                    <span class="brand-name">
+                        ALL HANDLERS
+                    </span>
+
                 </a>
+
             </div>
-            
+
+
             <button class="nav-toggle" aria-label="Toggle navigation">
                 <i class="fas fa-bars"></i>
             </button>
-            
+
+
             <div class="nav-menu">
+
                 <ul class="nav-links">
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="#laptops">Laptops</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="admin.html" style="color: #ff6b35; font-weight: 600;">
-                        <i class="fas fa-user-shield"></i> Admin
-                    </a></li>
+
+                    <li>
+                        <a href="index.html" class="active">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#laptops">
+                            Laptops
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#faq">
+                            FAQ
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="admin.html">
+                            <i class="fas fa-user-shield"></i>
+                            Admin
+                        </a>
+                    </li>
+
                 </ul>
+
             </div>
+
         </div>
+
     </nav>
 
-    <!-- HERO SLIDER -->
+
+
+    <!-- =========================================================
+         HERO SLIDER
+    ========================================================= -->
+
     <section class="hero-slider">
+
         <div class="slider-container">
+
+
+            <!-- SLIDE 1 -->
+
             <div class="slide active">
+
                 <div class="slide-content">
+
                     <div class="slide-text">
-                        <h1>Premium <span class="highlight">Laptops</span> at Best Prices</h1>
-                        <p>Discover our curated collection of high-performance laptops from top brands. Quality guaranteed.</p>
+
+                        <div class="hero-kicker">
+                            Premium Technology
+                        </div>
+
+                        <h1>
+                            Premium
+                            <span class="highlight">
+                                Laptops
+                            </span>
+                            at Best Prices
+                        </h1>
+
+                        <p>
+                            Discover our curated collection of high-performance
+                            laptops from top brands. Quality technology,
+                            competitive prices, and smarter choices.
+                        </p>
+
                         <div class="hero-buttons">
+
                             <a href="#laptops" class="btn btn-primary">
-                                <i class="fas fa-shopping-bag"></i> Shop Now
+                                <i class="fas fa-shopping-bag"></i>
+                                Shop Now
                             </a>
+
                             <a href="contact.html" class="btn btn-secondary">
-                                <i class="fas fa-headset"></i> Contact Us
+                                <i class="fas fa-headset"></i>
+                                Contact Us
                             </a>
+
                         </div>
+
                     </div>
-                    <div class="slide-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-laptop-code"></i>
-                        </div>
-                    </div>
+
                 </div>
+
             </div>
-            
+
+
+
+            <!-- SLIDE 2 -->
+
             <div class="slide">
+
                 <div class="slide-content">
+
                     <div class="slide-text">
-                        <h1>Best <span class="highlight">Deals</span> on Latest Tech</h1>
-                        <p>Stay ahead with the newest laptops. Competitive prices, trusted service, and expert support.</p>
+
+                        <div class="hero-kicker">
+                            Latest Technology
+                        </div>
+
+                        <h1>
+                            Best
+                            <span class="highlight">
+                                Deals
+                            </span>
+                            on Latest Tech
+                        </h1>
+
+                        <p>
+                            Stay ahead with the newest laptops.
+                            Competitive prices, trusted service,
+                            and professional support.
+                        </p>
+
                         <div class="hero-buttons">
+
                             <a href="#laptops" class="btn btn-primary">
-                                <i class="fas fa-shopping-bag"></i> Browse Deals
+                                <i class="fas fa-shopping-bag"></i>
+                                Browse Deals
                             </a>
+
                             <a href="contact.html" class="btn btn-secondary">
-                                <i class="fas fa-headset"></i> Get Help
+                                <i class="fas fa-headset"></i>
+                                Get Help
                             </a>
+
                         </div>
+
                     </div>
-                    <div class="slide-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-microchip"></i>
-                        </div>
-                    </div>
+
                 </div>
+
             </div>
-            
+
+
+
+            <!-- SLIDE 3 -->
+
             <div class="slide">
+
                 <div class="slide-content">
+
                     <div class="slide-text">
-                        <h1>Smart <span class="highlight">Choices</span> for Everyone</h1>
-                        <p>From students to professionals, find the perfect laptop that fits your needs and budget.</p>
+
+                        <div class="hero-kicker">
+                            Smarter Choices
+                        </div>
+
+                        <h1>
+                            Smart
+                            <span class="highlight">
+                                Choices
+                            </span>
+                            for Everyone
+                        </h1>
+
+                        <p>
+                            From students to professionals,
+                            find the perfect laptop that fits
+                            your needs and budget.
+                        </p>
+
                         <div class="hero-buttons">
+
                             <a href="#laptops" class="btn btn-primary">
-                                <i class="fas fa-shopping-bag"></i> Explore Now
+                                <i class="fas fa-shopping-bag"></i>
+                                Explore Now
                             </a>
+
                             <a href="contact.html" class="btn btn-secondary">
-                                <i class="fas fa-headset"></i> Ask Us
+                                <i class="fas fa-headset"></i>
+                                Ask Us
                             </a>
+
                         </div>
+
                     </div>
-                    <div class="slide-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-laptop"></i>
-                        </div>
-                    </div>
+
                 </div>
+
             </div>
-            
-            <button class="slider-arrow prev" onclick="changeSlide(-1)">
+
+
+
+            <!-- HERO STORE BAR -->
+
+            <div class="hero-store-bar">
+
+                <div class="hero-store-field">
+
+                    <span>
+                        Collection
+                    </span>
+
+                    <strong>
+                        Premium Laptops
+                    </strong>
+
+                </div>
+
+
+                <div class="hero-store-field">
+
+                    <span>
+                        Quality
+                    </span>
+
+                    <strong>
+                        Carefully Selected
+                    </strong>
+
+                </div>
+
+
+                <div class="hero-store-field">
+
+                    <span>
+                        Support
+                    </span>
+
+                    <strong>
+                        Professional Assistance
+                    </strong>
+
+                </div>
+
+
+                <button
+                    class="hero-store-button"
+                    onclick="document.getElementById('laptops').scrollIntoView({behavior:'smooth'})">
+
+                    View Laptops
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ARROWS -->
+
+            <button
+                class="slider-arrow prev"
+                onclick="changeSlide(-1)"
+                aria-label="Previous slide">
+
                 <i class="fas fa-chevron-left"></i>
+
             </button>
-            <button class="slider-arrow next" onclick="changeSlide(1)">
+
+
+            <button
+                class="slider-arrow next"
+                onclick="changeSlide(1)"
+                aria-label="Next slide">
+
                 <i class="fas fa-chevron-right"></i>
+
             </button>
-            
+
+
+
+            <!-- DOTS -->
+
             <div class="slider-dots">
-                <button class="slider-dot active" onclick="goToSlide(0)"></button>
-                <button class="slider-dot" onclick="goToSlide(1)"></button>
-                <button class="slider-dot" onclick="goToSlide(2)"></button>
+
+                <button
+                    class="slider-dot active"
+                    onclick="goToSlide(0)"
+                    aria-label="Slide 1">
+                </button>
+
+                <button
+                    class="slider-dot"
+                    onclick="goToSlide(1)"
+                    aria-label="Slide 2">
+                </button>
+
+                <button
+                    class="slider-dot"
+                    onclick="goToSlide(2)"
+                    aria-label="Slide 3">
+                </button>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- STATS BAR -->
+
+
+    <!-- =========================================================
+         STATS BAR
+    ========================================================= -->
+
     <section class="stats-bar">
+
         <div class="container">
+
             <div class="stats-grid-bar">
+
+
                 <div class="stat-item">
-                    <div class="stat-number"><span class="accent" id="statLaptops">0</span>+</div>
-                    <div class="stat-label">Laptops Available</div>
+
+                    <div class="stat-number">
+
+                        <span
+                            class="accent"
+                            id="statLaptops">
+                            0
+                        </span>+
+
+                    </div>
+
+                    <div class="stat-label">
+                        Laptops Available
+                    </div>
+
                 </div>
+
+
                 <div class="stat-item">
-                    <div class="stat-number"><span class="accent">100</span>%</div>
-                    <div class="stat-label">Customer Satisfaction</div>
+
+                    <div class="stat-number">
+
+                        <span class="accent">
+                            100
+                        </span>%
+
+                    </div>
+
+                    <div class="stat-label">
+                        Customer Satisfaction
+                    </div>
+
                 </div>
+
+
                 <div class="stat-item">
-                    <div class="stat-number"><span class="accent">24</span>/7</div>
-                    <div class="stat-label">Customer Support</div>
+
+                    <div class="stat-number">
+
+                        <span class="accent">
+                            24
+                        </span>/7
+
+                    </div>
+
+                    <div class="stat-label">
+                        Customer Support
+                    </div>
+
                 </div>
+
+
                 <div class="stat-item">
-                    <div class="stat-number"><span class="accent" id="statQueries">0</span>+</div>
-                    <div class="stat-label">Happy Customers</div>
+
+                    <div class="stat-number">
+
+                        <span
+                            class="accent"
+                            id="statQueries">
+                            0
+                        </span>+
+
+                    </div>
+
+                    <div class="stat-label">
+                        Happy Customers
+                    </div>
+
                 </div>
+
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- LAPTOPS SECTION -->
-    <section id="laptops" class="laptops-section">
+
+
+    <!-- =========================================================
+         LAPTOPS SECTION
+    ========================================================= -->
+
+    <section
+        id="laptops"
+        class="laptops-section">
+
         <div class="container">
+
             <div class="section-header">
-                <h2>Our Laptops</h2>
-                <p>Browse our curated collection of premium laptops</p>
+
+                <h2>
+                    Our Laptops
+                </h2>
+
+                <p>
+                    Browse our curated collection of premium laptops
+                </p>
+
             </div>
-            <div class="laptops-grid" id="laptopsGrid">
+
+
+            <div
+                class="laptops-grid"
+                id="laptopsGrid">
+
                 <div class="loading-spinner">
+
                     <i class="fas fa-spinner fa-spin"></i>
-                    <p>Loading laptops...</p>
+
+                    <p>
+                        Loading laptops...
+                    </p>
+
                 </div>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- WHY CHOOSE US -->
+
+
+    <!-- =========================================================
+         WHY CHOOSE US
+    ========================================================= -->
+
     <section class="features-section">
+
         <div class="container">
+
             <div class="section-header">
-                <h2>Why Choose ALL HANDLERS?</h2>
-                <p>We're committed to providing the best laptop shopping experience</p>
+
+                <h2>
+                    Why Choose ALL HANDLERS?
+                </h2>
+
+                <p>
+                    We're committed to providing the best
+                    laptop shopping experience
+                </p>
+
             </div>
+
+
             <div class="features-grid">
+
+
                 <div class="feature-card">
+
                     <div class="feature-icon">
                         <i class="fas fa-tags"></i>
                     </div>
-                    <h3>Competitive Prices</h3>
-                    <p>Get the best deals on premium laptops without compromising quality.</p>
+
+                    <h3>
+                        Competitive Prices
+                    </h3>
+
+                    <p>
+                        Get the best deals on premium laptops
+                        without compromising quality.
+                    </p>
+
                 </div>
+
+
                 <div class="feature-card">
+
                     <div class="feature-icon">
                         <i class="fas fa-star"></i>
                     </div>
-                    <h3>Quality Products</h3>
-                    <p>Every laptop is carefully selected for performance and reliability.</p>
+
+                    <h3>
+                        Quality Products
+                    </h3>
+
+                    <p>
+                        Every laptop is carefully selected
+                        for performance and reliability.
+                    </p>
+
                 </div>
+
+
                 <div class="feature-card">
+
                     <div class="feature-icon">
                         <i class="fas fa-handshake"></i>
                     </div>
-                    <h3>Trusted Service</h3>
-                    <p>We're committed to your satisfaction with professional support.</p>
+
+                    <h3>
+                        Trusted Service
+                    </h3>
+
+                    <p>
+                        We're committed to your satisfaction
+                        with professional support.
+                    </p>
+
                 </div>
+
+
                 <div class="feature-card">
+
                     <div class="feature-icon">
                         <i class="fas fa-envelope"></i>
                     </div>
-                    <h3>Easy Contact</h3>
-                    <p>Reach out anytime through our contact form or email.</p>
+
+                    <h3>
+                        Easy Contact
+                    </h3>
+
+                    <p>
+                        Reach out anytime through our
+                        contact form or email.
+                    </p>
+
                 </div>
+
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- FAQ SECTION -->
-    <section id="faq" class="faq-section">
+
+
+    <!-- =========================================================
+         FAQ SECTION
+    ========================================================= -->
+
+    <section
+        id="faq"
+        class="faq-section">
+
         <div class="container">
+
             <div class="section-header">
-                <h2>Frequently Asked Questions</h2>
-                <p>Find answers to common questions about our products and services</p>
+
+                <h2>
+                    Frequently Asked Questions
+                </h2>
+
+                <p>
+                    Find answers to common questions about
+                    our products and services
+                </p>
+
             </div>
+
+
             <div class="faq-grid">
+
+
                 <div class="faq-item">
+
                     <button class="faq-question">
-                        <span>What payment methods do you accept?</span>
+
+                        <span>
+                            What payment methods do you accept?
+                        </span>
+
                         <i class="fas fa-chevron-down"></i>
+
                     </button>
+
                     <div class="faq-answer">
-                        <p>We accept various payment methods including bank transfers, cash on delivery, and easy payment plans. Contact us for more details.</p>
+
+                        <p>
+                            We accept various payment methods
+                            including bank transfers, cash on delivery,
+                            and easy payment plans. Contact us for
+                            more details.
+                        </p>
+
                     </div>
+
                 </div>
+
+
                 <div class="faq-item">
+
                     <button class="faq-question">
-                        <span>Do you offer laptop delivery?</span>
+
+                        <span>
+                            Do you offer laptop delivery?
+                        </span>
+
                         <i class="fas fa-chevron-down"></i>
+
                     </button>
+
                     <div class="faq-answer">
-                        <p>Yes, we offer delivery services across Pakistan. Delivery times and charges vary by location. Please contact us for specific details.</p>
+
+                        <p>
+                            Yes, we offer delivery services across
+                            Pakistan. Delivery times and charges vary
+                            by location. Please contact us for
+                            specific details.
+                        </p>
+
                     </div>
+
                 </div>
+
+
                 <div class="faq-item">
+
                     <button class="faq-question">
-                        <span>Can I ask about a laptop before purchasing?</span>
+
+                        <span>
+                            Can I ask about a laptop before purchasing?
+                        </span>
+
                         <i class="fas fa-chevron-down"></i>
+
                     </button>
+
                     <div class="faq-answer">
-                        <p>Absolutely! We welcome all questions about our laptops. Feel free to contact us through our contact form or email at steamandapps2@gmail.com.</p>
+
+                        <p>
+                            Absolutely! We welcome all questions
+                            about our laptops. Feel free to contact
+                            us through our contact form or email at
+                            steamandapps2@gmail.com.
+                        </p>
+
                     </div>
+
                 </div>
+
+
                 <div class="faq-item">
+
                     <button class="faq-question">
-                        <span>Are laptop prices updated regularly?</span>
+
+                        <span>
+                            Are laptop prices updated regularly?
+                        </span>
+
                         <i class="fas fa-chevron-down"></i>
+
                     </button>
+
                     <div class="faq-answer">
-                        <p>Yes, we regularly update our prices to reflect market conditions and provide you with the best value.</p>
+
+                        <p>
+                            Yes, we regularly update our prices
+                            to reflect market conditions and provide
+                            you with the best value.
+                        </p>
+
                     </div>
+
                 </div>
+
+
                 <div class="faq-item">
+
                     <button class="faq-question">
-                        <span>Can I request a specific laptop?</span>
+
+                        <span>
+                            Can I request a specific laptop?
+                        </span>
+
                         <i class="fas fa-chevron-down"></i>
+
                     </button>
+
                     <div class="faq-answer">
-                        <p>Of course! If you're looking for a specific laptop that isn't listed, contact us and we'll do our best to source it for you.</p>
+
+                        <p>
+                            Of course! If you're looking for a
+                            specific laptop that isn't listed,
+                            contact us and we'll do our best
+                            to source it for you.
+                        </p>
+
                     </div>
+
                 </div>
+
+
                 <div class="faq-item">
+
                     <button class="faq-question">
-                        <span>How can I contact ALL HANDLERS?</span>
+
+                        <span>
+                            How can I contact ALL HANDLERS?
+                        </span>
+
                         <i class="fas fa-chevron-down"></i>
+
                     </button>
+
                     <div class="faq-answer">
-                        <p>You can reach us through our contact form on the Contact page or email us directly at steamandapps2@gmail.com. We'll respond promptly.</p>
+
+                        <p>
+                            You can reach us through our contact
+                            form on the Contact page or email us
+                            directly at steamandapps2@gmail.com.
+                            We'll respond promptly.
+                        </p>
+
                     </div>
+
                 </div>
+
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- CONTACT SECTION -->
+
+
+    <!-- =========================================================
+         CONTACT SECTION
+    ========================================================= -->
+
     <section class="contact-section">
+
         <div class="container">
+
             <div class="contact-content">
+
                 <div class="contact-info">
-                    <h2>Contact ALL HANDLERS</h2>
-                    <p>Have questions or need assistance? We're here to help!</p>
+
+                    <h2>
+                        Contact ALL HANDLERS
+                    </h2>
+
+                    <p>
+                        Have questions or need assistance?
+                        We're here to help!
+                    </p>
+
+
                     <div class="contact-details">
+
                         <div class="contact-item">
+
                             <i class="fas fa-envelope"></i>
+
                             <div>
-                                <strong>Email</strong>
-                                <a href="mailto:steamandapps2@gmail.com">steamandapps2@gmail.com</a>
+
+                                <strong>
+                                    Email
+                                </strong>
+
+                                <a href="mailto:steamandapps2@gmail.com">
+                                    steamandapps2@gmail.com
+                                </a>
+
                             </div>
+
                         </div>
+
                     </div>
-                    <a href="contact.html" class="btn btn-primary">
-                        <i class="fas fa-paper-plane"></i> Contact Us
+
+
+                    <a
+                        href="contact.html"
+                        class="btn btn-primary">
+
+                        <i class="fas fa-paper-plane"></i>
+
+                        Contact Us
+
                     </a>
+
                 </div>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- FOOTER -->
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
     <footer class="footer">
+
         <div class="container">
+
             <div class="footer-content">
+
+
                 <div class="footer-section">
-                    <h3>ALL HANDLERS</h3>
-                    <p>Premium laptops with better prices and smarter choices. Quality technology for everyone.</p>
+
+                    <h3>
+                        ALL HANDLERS
+                    </h3>
+
+                    <p>
+                        Premium laptops with better prices
+                        and smarter choices. Quality technology
+                        for everyone.
+                    </p>
+
+
                     <div class="footer-social">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+
+                        <a
+                            href="#"
+                            aria-label="Facebook">
+
+                            <i class="fab fa-facebook"></i>
+
+                        </a>
+
+                        <a
+                            href="#"
+                            aria-label="Instagram">
+
+                            <i class="fab fa-instagram"></i>
+
+                        </a>
+
+                        <a
+                            href="#"
+                            aria-label="Twitter">
+
+                            <i class="fab fa-twitter"></i>
+
+                        </a>
+
+                        <a
+                            href="#"
+                            aria-label="YouTube">
+
+                            <i class="fab fa-youtube"></i>
+
+                        </a>
+
                     </div>
+
                 </div>
+
+
+
                 <div class="footer-section">
-                    <h4>Quick Links</h4>
+
+                    <h4>
+                        Quick Links
+                    </h4>
+
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="#laptops">Laptops</a></li>
-                        <li><a href="#faq">FAQ</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                        <li><a href="admin.html">Admin Dashboard</a></li>
+
+                        <li>
+                            <a href="index.html">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#laptops">
+                                Laptops
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#faq">
+                                FAQ
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">
+                                Contact
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="admin.html">
+                                Admin Dashboard
+                            </a>
+                        </li>
+
                     </ul>
+
                 </div>
+
+
+
                 <div class="footer-section">
-                    <h4>Contact</h4>
+
+                    <h4>
+                        Contact
+                    </h4>
+
                     <ul>
-                        <li><a href="mailto:steamandapps2@gmail.com">steamandapps2@gmail.com</a></li>
+
+                        <li>
+
+                            <a href="mailto:steamandapps2@gmail.com">
+                                steamandapps2@gmail.com
+                            </a>
+
+                        </li>
+
                     </ul>
+
                 </div>
+
+
             </div>
+
+
             <div class="footer-bottom">
-                <p>&copy; 2024 ALL HANDLERS. All rights reserved.</p>
+
+                <p>
+                    &copy; 2024 ALL HANDLERS.
+                    All rights reserved.
+                </p>
+
             </div>
+
         </div>
+
     </footer>
 
-    <!-- ======================================== -->
-    <!-- SUPABASE SDK -->
-    <!-- ======================================== -->
+
+
+    <!-- =========================================================
+         SUPABASE SDK
+    ========================================================= -->
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- ======================================== -->
-    <!-- JAVASCRIPT - UPDATED FOR SUPABASE -->
-    <!-- ======================================== -->
+
+    <!-- =========================================================
+         EXISTING SUPABASE CONFIG
+    ========================================================= -->
+
     <script src="js/supabase-config.js"></script>
+
+
+    <!-- =========================================================
+         EXISTING MAIN JAVASCRIPT
+    ========================================================= -->
+
     <script src="js/main.js"></script>
-    
-    <!-- Slider Script -->
+
+
+
+    <!-- =========================================================
+         NAVIGATION + SLIDER + FAQ
+    ========================================================= -->
+
     <script>
+
+        /* =====================================================
+           MOBILE NAVIGATION
+        ===================================================== */
+
+        const navToggle = document.querySelector(".nav-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+
+        if (navToggle && navMenu) {
+
+            navToggle.addEventListener("click", function () {
+
+                navMenu.classList.toggle("active");
+
+            });
+
+        }
+
+
+        /* =====================================================
+           SLIDER
+        ===================================================== */
+
         let currentSlide = 0;
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.slider-dot');
+
+        const slides =
+            document.querySelectorAll(".slide");
+
+        const dots =
+            document.querySelectorAll(".slider-dot");
+
         let slideInterval;
-        
+
+
         function showSlide(index) {
-            slides.forEach((slide, i) => {
-                slide.classList.toggle('active', i === index);
+
+            slides.forEach(function (slide, i) {
+
+                slide.classList.toggle(
+                    "active",
+                    i === index
+                );
+
             });
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === index);
+
+
+            dots.forEach(function (dot, i) {
+
+                dot.classList.toggle(
+                    "active",
+                    i === index
+                );
+
             });
+
+
             currentSlide = index;
+
         }
-        
+
+
         function changeSlide(direction) {
-            let newIndex = currentSlide + direction;
-            if (newIndex < 0) newIndex = slides.length - 1;
-            if (newIndex >= slides.length) newIndex = 0;
+
+            let newIndex =
+                currentSlide + direction;
+
+
+            if (newIndex < 0) {
+
+                newIndex =
+                    slides.length - 1;
+
+            }
+
+
+            if (newIndex >= slides.length) {
+
+                newIndex = 0;
+
+            }
+
+
             showSlide(newIndex);
+
             resetInterval();
+
         }
-        
+
+
         function goToSlide(index) {
+
             showSlide(index);
+
             resetInterval();
+
         }
-        
+
+
         function resetInterval() {
+
             clearInterval(slideInterval);
-            slideInterval = setInterval(function() {
-                changeSlide(1);
-            }, 5000);
+
+
+            slideInterval =
+                setInterval(function () {
+
+                    changeSlide(1);
+
+                }, 5000);
+
         }
-        
-        document.addEventListener('DOMContentLoaded', function() {
-            resetInterval();
-        });
+
+
+
+        /* =====================================================
+           FAQ
+        ===================================================== */
+
+        document
+            .querySelectorAll(".faq-question")
+            .forEach(function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const item =
+                            button.closest(".faq-item");
+
+                        const isActive =
+                            item.classList.contains("active");
+
+
+                        document
+                            .querySelectorAll(".faq-item")
+                            .forEach(function (faq) {
+
+                                faq.classList.remove("active");
+
+                            });
+
+
+                        if (!isActive) {
+
+                            item.classList.add("active");
+
+                        }
+
+                    }
+                );
+
+            });
+
+
+
+        /* =====================================================
+           START SLIDER
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                showSlide(0);
+
+                resetInterval();
+
+            }
+        );
+
     </script>
+
 </body>
 </html>
