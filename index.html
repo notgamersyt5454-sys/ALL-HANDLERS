@@ -209,6 +209,7 @@
         }
 
         /* Laptop backgrounds */
+
         .slide:nth-child(1) {
             background-image:
                 linear-gradient(
@@ -347,7 +348,7 @@
 
 
         /* =========================================================
-           HERO QUICK SEARCH / STORE BAR
+           HERO STORE BAR
         ========================================================= */
 
         .hero-store-bar {
@@ -667,7 +668,7 @@
 
 
         /* =========================================================
-           FAQ
+           FAQ - FIXED
         ========================================================= */
 
         .faq-grid {
@@ -680,6 +681,7 @@
         .faq-item {
             background: white;
             border: 1px solid #e9e9e9;
+            overflow: hidden;
         }
 
         .faq-question {
@@ -698,15 +700,29 @@
             font-weight: 600;
         }
 
-        .faq-question i {
-            color: var(--gold);
-            transition: transform 0.3s;
+        .faq-question:hover {
+            background: #fcfaf5;
         }
 
+        .faq-question i {
+            color: var(--gold);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        /*
+           Important:
+           display:none is used instead of max-height so that
+           existing CSS from css/style.css cannot interfere.
+        */
+
         .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s ease;
+            display: none !important;
+            max-height: none !important;
+            height: auto !important;
+            overflow: visible !important;
+            visibility: visible !important;
+            opacity: 1 !important;
         }
 
         .faq-answer p {
@@ -718,7 +734,7 @@
         }
 
         .faq-item.active .faq-answer {
-            max-height: 300px;
+            display: block !important;
         }
 
         .faq-item.active .faq-question i {
@@ -1125,7 +1141,9 @@
     </style>
 </head>
 
+
 <body>
+
 
     <!-- =========================================================
          NAVIGATION
@@ -1152,8 +1170,13 @@
             </div>
 
 
-            <button class="nav-toggle" aria-label="Toggle navigation">
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-label="Toggle navigation">
+
                 <i class="fas fa-bars"></i>
+
             </button>
 
 
@@ -1355,7 +1378,9 @@
 
 
 
-            <!-- HERO STORE BAR -->
+            <!-- =================================================
+                 HERO STORE BAR
+            ================================================== -->
 
             <div class="hero-store-bar">
 
@@ -1399,6 +1424,7 @@
 
 
                 <button
+                    type="button"
                     class="hero-store-button"
                     onclick="document.getElementById('laptops').scrollIntoView({behavior:'smooth'})">
 
@@ -1410,9 +1436,12 @@
 
 
 
-            <!-- ARROWS -->
+            <!-- =================================================
+                 SLIDER ARROWS
+            ================================================== -->
 
             <button
+                type="button"
                 class="slider-arrow prev"
                 onclick="changeSlide(-1)"
                 aria-label="Previous slide">
@@ -1423,6 +1452,7 @@
 
 
             <button
+                type="button"
                 class="slider-arrow next"
                 onclick="changeSlide(1)"
                 aria-label="Next slide">
@@ -1433,23 +1463,28 @@
 
 
 
-            <!-- DOTS -->
+            <!-- =================================================
+                 SLIDER DOTS
+            ================================================== -->
 
             <div class="slider-dots">
 
                 <button
+                    type="button"
                     class="slider-dot active"
                     onclick="goToSlide(0)"
                     aria-label="Slide 1">
                 </button>
 
                 <button
+                    type="button"
                     class="slider-dot"
                     onclick="goToSlide(1)"
                     aria-label="Slide 2">
                 </button>
 
                 <button
+                    type="button"
                     class="slider-dot"
                     onclick="goToSlide(2)"
                     aria-label="Slide 3">
@@ -1472,7 +1507,6 @@
         <div class="container">
 
             <div class="stats-grid-bar">
-
 
                 <div class="stat-item">
 
@@ -1544,7 +1578,6 @@
                     </div>
 
                 </div>
-
 
             </div>
 
@@ -1731,9 +1764,13 @@
             <div class="faq-grid">
 
 
+                <!-- FAQ 1 -->
+
                 <div class="faq-item">
 
-                    <button class="faq-question">
+                    <button
+                        type="button"
+                        class="faq-question">
 
                         <span>
                             What payment methods do you accept?
@@ -1757,9 +1794,14 @@
                 </div>
 
 
+
+                <!-- FAQ 2 -->
+
                 <div class="faq-item">
 
-                    <button class="faq-question">
+                    <button
+                        type="button"
+                        class="faq-question">
 
                         <span>
                             Do you offer laptop delivery?
@@ -1783,9 +1825,14 @@
                 </div>
 
 
+
+                <!-- FAQ 3 -->
+
                 <div class="faq-item">
 
-                    <button class="faq-question">
+                    <button
+                        type="button"
+                        class="faq-question">
 
                         <span>
                             Can I ask about a laptop before purchasing?
@@ -1809,9 +1856,14 @@
                 </div>
 
 
+
+                <!-- FAQ 4 -->
+
                 <div class="faq-item">
 
-                    <button class="faq-question">
+                    <button
+                        type="button"
+                        class="faq-question">
 
                         <span>
                             Are laptop prices updated regularly?
@@ -1834,9 +1886,14 @@
                 </div>
 
 
+
+                <!-- FAQ 5 -->
+
                 <div class="faq-item">
 
-                    <button class="faq-question">
+                    <button
+                        type="button"
+                        class="faq-question">
 
                         <span>
                             Can I request a specific laptop?
@@ -1860,9 +1917,14 @@
                 </div>
 
 
+
+                <!-- FAQ 6 -->
+
                 <div class="faq-item">
 
-                    <button class="faq-question">
+                    <button
+                        type="button"
+                        class="faq-question">
 
                         <span>
                             How can I contact ALL HANDLERS?
@@ -2114,14 +2176,14 @@
 
 
     <!-- =========================================================
-         EXISTING SUPABASE CONFIG
+         SUPABASE CONFIG
     ========================================================= -->
 
     <script src="js/supabase-config.js"></script>
 
 
     <!-- =========================================================
-         EXISTING MAIN JAVASCRIPT
+         MAIN JAVASCRIPT
     ========================================================= -->
 
     <script src="js/main.js"></script>
@@ -2129,7 +2191,7 @@
 
 
     <!-- =========================================================
-         NAVIGATION + SLIDER + FAQ
+         PAGE JAVASCRIPT
     ========================================================= -->
 
     <script>
@@ -2138,18 +2200,155 @@
            MOBILE NAVIGATION
         ===================================================== */
 
-        const navToggle = document.querySelector(".nav-toggle");
-        const navMenu = document.querySelector(".nav-menu");
+        document.addEventListener("DOMContentLoaded", function () {
 
-        if (navToggle && navMenu) {
+            const navToggle =
+                document.querySelector(".nav-toggle");
 
-            navToggle.addEventListener("click", function () {
+            const navMenu =
+                document.querySelector(".nav-menu");
 
-                navMenu.classList.toggle("active");
+
+            if (navToggle && navMenu) {
+
+                navToggle.addEventListener(
+                    "click",
+                    function () {
+
+                        navMenu.classList.toggle("active");
+
+                    }
+                );
+
+            }
+
+
+            /* =================================================
+               FAQ - FIXED
+            ================================================= */
+
+            const faqQuestions =
+                document.querySelectorAll(".faq-question");
+
+
+            faqQuestions.forEach(function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function (event) {
+
+                        event.preventDefault();
+                        event.stopPropagation();
+
+
+                        const item =
+                            button.closest(".faq-item");
+
+
+                        if (!item) {
+                            return;
+                        }
+
+
+                        const answer =
+                            item.querySelector(".faq-answer");
+
+
+                        const icon =
+                            button.querySelector("i");
+
+
+                        const isOpen =
+                            item.classList.contains("active");
+
+
+                        /*
+                         * Close every FAQ first.
+                         */
+
+                        document
+                            .querySelectorAll(".faq-item")
+                            .forEach(function (faq) {
+
+                                faq.classList.remove("active");
+
+
+                                const faqAnswer =
+                                    faq.querySelector(".faq-answer");
+
+
+                                const faqIcon =
+                                    faq.querySelector(
+                                        ".faq-question i"
+                                    );
+
+
+                                if (faqAnswer) {
+
+                                    faqAnswer.style.setProperty(
+                                        "display",
+                                        "none",
+                                        "important"
+                                    );
+
+                                }
+
+
+                                if (faqIcon) {
+
+                                    faqIcon.style.transform =
+                                        "rotate(0deg)";
+
+                                }
+
+                            });
+
+
+                        /*
+                         * If the clicked FAQ was closed,
+                         * open it.
+                         */
+
+                        if (!isOpen) {
+
+                            item.classList.add("active");
+
+
+                            if (answer) {
+
+                                answer.style.setProperty(
+                                    "display",
+                                    "block",
+                                    "important"
+                                );
+
+                            }
+
+
+                            if (icon) {
+
+                                icon.style.transform =
+                                    "rotate(180deg)";
+
+                            }
+
+                        }
+
+                    }
+                );
 
             });
 
-        }
+
+            /* =================================================
+               SLIDER START
+            ================================================= */
+
+            showSlide(0);
+            resetInterval();
+
+        });
+
 
 
         /* =====================================================
@@ -2169,24 +2368,33 @@
 
         function showSlide(index) {
 
-            slides.forEach(function (slide, i) {
-
-                slide.classList.toggle(
-                    "active",
-                    i === index
-                );
-
-            });
+            if (!slides.length) {
+                return;
+            }
 
 
-            dots.forEach(function (dot, i) {
+            slides.forEach(
+                function (slide, i) {
 
-                dot.classList.toggle(
-                    "active",
-                    i === index
-                );
+                    slide.classList.toggle(
+                        "active",
+                        i === index
+                    );
 
-            });
+                }
+            );
+
+
+            dots.forEach(
+                function (dot, i) {
+
+                    dot.classList.toggle(
+                        "active",
+                        i === index
+                    );
+
+                }
+            );
 
 
             currentSlide = index;
@@ -2195,6 +2403,11 @@
 
 
         function changeSlide(direction) {
+
+            if (!slides.length) {
+                return;
+            }
+
 
             let newIndex =
                 currentSlide + direction;
@@ -2224,6 +2437,11 @@
 
         function goToSlide(index) {
 
+            if (!slides.length) {
+                return;
+            }
+
+
             showSlide(index);
 
             resetInterval();
@@ -2236,72 +2454,21 @@
             clearInterval(slideInterval);
 
 
-            slideInterval =
-                setInterval(function () {
+            if (slides.length > 1) {
 
-                    changeSlide(1);
+                slideInterval =
+                    setInterval(
+                        function () {
 
-                }, 5000);
+                            changeSlide(1);
 
-        }
-
-
-
-        /* =====================================================
-           FAQ
-        ===================================================== */
-
-        document
-            .querySelectorAll(".faq-question")
-            .forEach(function (button) {
-
-                button.addEventListener(
-                    "click",
-                    function () {
-
-                        const item =
-                            button.closest(".faq-item");
-
-                        const isActive =
-                            item.classList.contains("active");
-
-
-                        document
-                            .querySelectorAll(".faq-item")
-                            .forEach(function (faq) {
-
-                                faq.classList.remove("active");
-
-                            });
-
-
-                        if (!isActive) {
-
-                            item.classList.add("active");
-
-                        }
-
-                    }
-                );
-
-            });
-
-
-
-        /* =====================================================
-           START SLIDER
-        ===================================================== */
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            function () {
-
-                showSlide(0);
-
-                resetInterval();
+                        },
+                        5000
+                    );
 
             }
-        );
+
+        }
 
     </script>
 
